@@ -17,7 +17,7 @@ There is no draft: every **Save** publishes. Roll back from the Vercel dashboard
 | Editor section | File | Fields |
 |---|---|---|
 | Whole site | `content/site.json` | tagline, announcement bar (3 lines), header button label per page, footer line, Instagram / Facebook / Substack links |
-| Colors | `content/theme.json` | door color of Enrichment, Summer, Microschool (6 swatches), page background (Cream, Linen, Milk) |
+| Colors | `content/theme.json` | door color of Enrichment, Summer, Microschool (6 swatches), page background (White, Cream, Linen, Milk) |
 | Home page | `content/home.json` | opening paragraph, the three doors (small word, line, badge), "What's in a name" result, week subtitle, dates to remember |
 | Enrichment | `content/enrichment.json` | opening paragraph, golf block (title, chips, sessions, button, photo), each afternoon (name, description, hours, "Coming soon"), questions parents ask |
 | Summer | `content/summer.json` | camp hours, text, the four activities |

@@ -55,6 +55,7 @@ export const BACKGROUNDS = {
   cream: { label: 'Cream', paper: '#F6F2EA' }, // the approved look
   linen: { label: 'Linen', paper: '#FAF8F3' },  // = ?paper=linen
   milk: { label: 'Milk', paper: '#FDFCF9' },    // = ?paper=milk
+  white: { label: 'White', paper: '#FFFFFF' },  // pure white, same notebook grid
 };
 
 const norm = (v) => String(v ?? '').trim().toLowerCase().replace(/[-_]+/g, ' ');

@@ -70,17 +70,17 @@ icons of the subjects, summer activities and nine-things doodles.
 ### Colors (`content/theme.json`)
 
 ```json
-{ "doors": { "enrichment": "Sand", "summer": "Mist", "microschool": "Sage" }, "background": "Cream" }
+{ "doors": { "enrichment": "Sand", "summer": "Mist", "microschool": "Sage" }, "background": "White" }
 ```
 
 - Door colors: `Sand #F2E6D3`, `Sun #F6DFA0`, `Tan #D2B48C`, `Clay blush #F3E3D6`, `Sage #E8EFE0`,
   `Mist #CFE0DF`. They feed `--door-enrichment`, `--door-summer`, `--door-microschool` (main.css),
   which paint the home doors, the menu block, the curtain, the "next step" doors and the card at the
   top of the program page (Enrichment golf card, Summer card, Microschool card).
-- Background: `Cream` (`#F6F2EA`, today's look), `Linen` or `Milk`. The notebook grid always stays.
+- Background: `White` (`#FFFFFF`, today's look), `Cream` (`#F6F2EA`), `Linen` or `Milk`. The notebook grid always stays.
 - The default values write nothing, so the default HTML is exactly the old HTML. Anything else is
   added by `build/partials.js`: a `<style id="theme">` in the head (`html:root` outranks main.css) and
-  `data-bg="linen|milk"` on `<html>` reuses the `?paper=` variables. A door, menu block or top card painted
+  `data-bg="linen|milk|white"` on `<html>` (Linen and Milk reuse the `?paper=` variables). A door, menu block or top card painted
   **Sun** or **Tan** also gets `data-tone="sun|tan"` (any program): `pages.css` redefines the small-text colors
   inside it (`--olive`, `--clay`, `--ink-soft`, `--forest`, the stamp, the drawings) so small text stays at 4.5:1
   or better, and the big numerals at 3:1 or better. Checked in the browser with all three programs on Tan and on Sun.
@@ -143,7 +143,7 @@ all motion" button skip the animation.
 
 Add `?paper=linen` or `?paper=milk` to any address; the choice stays while you
 move between pages. `?paper=off` returns to the background set in `content/theme.json`
-(Cream by default). The colors are in `src/styles/pages.css` (end of file).
+(White today). The colors are in `src/styles/pages.css` (end of file).
 
 ## Header mark test (Arch & Sun)
 

@@ -44,7 +44,7 @@ The website makes the photo smaller and removes hidden camera and location data 
 2. Under **Program colors**, pick a color for Enrichment, Summer and Microschool.
    The choices are Sand, Sun, Tan, Clay blush, Sage and Mist. They are chosen so the
    writing always stays easy to read.
-3. Under **Page background**, pick Cream (today's look), Linen or Milk.
+3. Under **Page background**, pick White (today's look), Cream, Linen or Milk.
    The notebook grid always stays.
 4. Click **Save**.
 

@@ -450,11 +450,12 @@ const themeSingleton = singleton({
       label: 'Page background',
       description: 'The notebook grid always stays.',
       options: [
-        { label: 'Cream (the current look)', value: 'Cream' },
+        { label: 'Cream (the earlier look)', value: 'Cream' },
         { label: 'Linen (a bit lighter)', value: 'Linen' },
         { label: 'Milk (almost white)', value: 'Milk' },
+        { label: 'White (the current look)', value: 'White' },
       ],
-      defaultValue: 'Cream',
+      defaultValue: 'White',
     }),
   },
 });

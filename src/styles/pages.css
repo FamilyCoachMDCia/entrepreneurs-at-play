@@ -476,6 +476,9 @@ html[data-summer="brown"] .door-summer .art-sunball circle { fill: var(--marigol
 html[data-summer="brown"] .door-summer .art-rays path, html[data-summer="brown"] .door-summer .art-track { stroke: #744A26; opacity: 1; }
 html[data-summer] .summer-card .eyebrow { color: var(--summer-accent-text); }
 html[data-paper] body, html[data-bg] body { background-color: var(--paper); }
+/* White: only the page color changes; grid, cards and tints stay. No grain, so the white is pure. */
+html[data-bg="white"]:not([data-paper]) { --paper: #FFFFFF; }
+html[data-bg="white"]:not([data-paper]) .grain { display: none; }
 
 /* ---------- Sun and Tan on any door (content/theme.json) ----------
    The build writes data-tone="sun|tan" on the doors, menu blocks and top cards painted

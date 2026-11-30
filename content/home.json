@@ -1,5 +1,5 @@
 {
-  "heroLede": "A physician-founded enrichment program where children build practical life skills through play and real-world experiences, locally and globally. Here, learning is lifelong, meaningful and joyful.",
+  "heroLede": "A physician-founded program where children build practical life skills through play and real-world experiences. Here, learning is lifelong, meaningful and joyful. It is a movement to change the way children learn year round.",
   "doors": {
     "enrichment": {
       "kicker": "Try it",
@@ -18,39 +18,25 @@
     }
   },
   "nameStrip": {
-    "result": "kids who are curious, bold and versatile, playing their way into real solutions."
+    "result": "Children who see possibilities ,take initiative, solve problems and create value in the world"
   },
   "week": {
-    "subtitle": "After school, children pick the afternoon they love. Golf opens in January; more afternoons are coming soon."
+    "subtitle": "After school, children pick the afternoon activity they love. Golf opens in January; more afternoons are coming soon."
   },
   "dates": [
     {
-      "date": "Jan 4",
+      "date": "Jan 5",
       "year": "2027",
-      "title": "Our doors open",
-      "text": "The spring semester begins in the Omaha area.",
+      "title": "Golf and Finance Series begins",
+      "text": "Golf lessons Begin. ",
       "link": "/microschool/"
     },
     {
-      "date": "Jan 5",
+      "date": "Feb 2",
       "year": "2027",
-      "title": "Golf starts",
-      "text": "Tuesday afternoons at The Back Nine.",
-      "link": "/enrichment/#golf"
-    },
-    {
-      "date": "Summer",
-      "year": "2027",
-      "title": "Summer camp",
-      "text": "Longer days of building, cooking and projects together.",
-      "link": "/summer/"
-    },
-    {
-      "date": "Fall",
-      "year": "2027",
-      "title": "Microschool waitlist",
-      "text": "Enrollment is at capacity. Join the waitlist.",
-      "link": "/microschool/#visit"
+      "title": "Golf and finance",
+      "text": "Financial fun after Golf lessons",
+      "link": "/microschool/"
     }
   ]
 }

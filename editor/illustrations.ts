@@ -1,0 +1,25 @@
+// The IDs match the site’s built-in illustrations and their published previews.
+export const DRAWINGS = {
+  "d-sun": "Sun",
+  "d-leaf": "Single leaf",
+  "d-star": "Star",
+  "d-sparkle": "Sparkle",
+  "d-plane": "Paper plane",
+  "d-arrow": "Handwritten arrow",
+  "d-underline": "Handwritten underline",
+  "i-builder": "Building blocks",
+  "i-talker": "Microphone",
+  "i-explorer": "Compass",
+  "i-artist": "Artist palette",
+  "i-thinker": "Thought bubble",
+  "i-sprout": "Sprout",
+  "p-adults": "People",
+  "p-chart": "Chart",
+  "p-hands": "Handshake",
+  "d-flag": "Golf flag",
+  "d-coin": "Coin",
+  "d-taco": "Taco",
+  "d-hammer": "Hammer",
+  "d-whisk": "Whisk",
+  "d-leaves": "Pair of leaves"
+};

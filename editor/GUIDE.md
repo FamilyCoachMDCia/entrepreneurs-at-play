@@ -26,17 +26,25 @@ the announcement bar at the top of every page, and the footer.
 
 ## 3. Swap a photo
 
-1. Open the page and find the photo (for example **Golf block, Photo**).
+1. Open the page and find the photo. The editor shows the current library photo or upload.
+   - **Enrichment → Golf block → Golf card photo**
+   - **Summer → Main summer camp photo**
+   - **Microschool → The Hatch, The Studio, Mornings, Afternoons, A sample day, Photos of real-world experiences, or The eleven subjects**
+   - **Who we are → Founder** for the portrait on Home, or **Nine things that set EP apart** for the pictures on those cards
 2. Choose **Upload a new photo**, then click to pick a picture from your computer.
    Or choose **A photo from the library** to use one that is already on the site.
-3. Best shape: a **landscape** photo, wider than tall (3:2, like a regular camera photo),
-   at least 1200 pixels wide.
+3. Follow the suggested shape beside the field. Horizontal photos suit most cards,
+   and a vertical photo suits the founder portrait.
 4. Fill in **Photo description**. Write one simple sentence about what the picture shows,
    for example "Three children building a robot at a table". It helps people who use
-   screen readers, and it is required.
+   screen readers.
 5. Click **Save**.
 
 The website makes the photo smaller and removes hidden camera and location data for you.
+
+For the logo, browser icons, link preview image and drawings used across the site,
+open **Whole site → Logos and link preview image**. For the Home illustration or
+the drawings on the program doors, open **Home page**.
 
 ## 4. Change a door color or the background
 

@@ -38,5 +38,39 @@
       "text": "Financial fun after Golf lessons",
       "link": "/microschool/"
     }
-  ]
+  ],
+  "copy": {
+    "opening": {
+      "skipIntro": "Skip intro",
+      "compare": "Compare programs ↓"
+    },
+    "programs": {
+      "title": "Three ways to join. *One journey.*",
+      "note": "Choose your adventure",
+      "storyTitle": "What’s in a name?",
+      "storyKicker": "Our story",
+      "storyLine": "Meet the people and ideas behind Entrepreneurs at Play."
+    },
+    "manifesto": {
+      "eyebrow": "Why Entrepreneurs at Play",
+      "text": "Every child carries an *entrepreneurial spirit*. We give it room to play."
+    },
+    "weekAndDates": {
+      "weekTitle": "Something new *every afternoon.*",
+      "weekLink": "See all afternoons",
+      "dateEyebrow": "Mark your calendar",
+      "dateTitle": "Dates to *remember.*",
+      "closed": "Microschool only",
+      "weekEyebrow": "A week at EP"
+    }
+  },
+  "seo": {
+    "title": "Entrepreneurs at Play · Enrichment, summer camp and microschool in Omaha",
+    "description": "A physician-founded enrichment center in Omaha offering after-school enrichment, summer camp and a mixed-age microschool.",
+    "shareTitle": ""
+  },
+  "contact": {
+    "title": "Find your *next step.*",
+    "intro": "Request a golf spot, ask about another afternoon, get summer updates or join the Fall 2027 microschool waitlist. We’ll reply by email with availability and next steps."
+  }
 }

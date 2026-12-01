@@ -401,14 +401,6 @@ function practical({ gsap, reduce }) {
 }
 
 /* ---------- 04 Â· What kind of learner ---------- */
-const LEARNERS = {
-  builder: { title: 'The builder', text: 'Real products, real customers. Engage and Engineer, CrunchLabs builds and hackathons, and a weekly stock market game.' },
-  talker: { title: 'The talker', text: 'Their own podcast, one-on-one speech coaching from experts, and a mini United Nations.' },
-  explorer: { title: 'The explorer', text: 'Afternoons out in Omaha: farms, college campuses, flight decks and nature, rain or shine.' },
-  artist: { title: 'The artist', text: 'Music, choir, theater and art with local studios, plus world cuisines in the kitchen.' },
-  thinker: { title: 'The deep thinker', text: 'Socratic reading groups, advanced academics at their own pace, and MAP Growth testing to prove it.' },
-  littlest: { title: 'The littlest one', text: 'The Hatch, for ages 2â€“6, is coming soon: free play, sign language, gentle routines, and big kids from The Studio who mentor them. Join the list and weâ€™ll share the details first.' },
-};
 
 function learner({ gsap, reduce, ScrollTrigger }) {
   const chips = gsap.utils.toArray('.chip');
@@ -434,11 +426,10 @@ function learner({ gsap, reduce, ScrollTrigger }) {
   // their callbacks, so fast open/close/open sequences can't leave the panel
   // hidden while a chip says it's expanded.
   const fill = (key) => {
-    const d = LEARNERS[key];
     const chip = chips.find((c) => c.dataset.learner === key);
     img.querySelector('use').setAttribute('href', chip.querySelector('use').getAttribute('href'));
-    kicker.textContent = d.title;
-    text.textContent = d.text;
+    kicker.textContent = chip.querySelector('span').textContent;
+    text.textContent = chip.dataset.profile;
     card.style.setProperty('--tint', getComputedStyle(chip).getPropertyValue('--tint'));
   };
   const settle = () => {

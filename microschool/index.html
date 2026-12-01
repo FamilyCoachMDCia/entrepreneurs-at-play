@@ -22,30 +22,30 @@
       <div class="micro-copy">
         <div class="micro-top">
           <span class="program-num" aria-hidden="true">03</span>
-          <p class="eyebrow stamp">Spring beta at capacity</p>
-          <p class="micro-kicker">All in</p>
+          <p class="eyebrow stamp">{{microschool.copy.opening.status}}</p>
+          <p class="micro-kicker">{{microschool.copy.opening.eyebrow}}</p>
         </div>
-        <h1 class="h2" id="microschool-title" data-split><em>Microschool</em></h1>
+        <h1 class="h2" id="microschool-title" data-split><em>{{site.navigation.microschool}}</em></h1>
         <p>{{microschool.intro}}</p>
         <ul class="micro-paths" aria-label="The microschool's two pathways">
-          <li class="mp-hatch"><a href="#pathways"><svg viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M58.6 240A46 46 0 0 1 141.4 240z"/></svg>The Hatch · 2–6{{hatch_soon}}</a></li>
-          <li class="mp-studio"><a href="#pathways"><svg viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M54 240a46 46 0 0 1 92 0z"/></svg>The Studio · 7–12</a></li>
+          <li class="mp-hatch"><a href="#pathways"><svg data-path-art="hatch" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M58.6 240A46 46 0 0 1 141.4 240z"/></svg>{{hatch_name}} · {{hatch_ages}}{{hatch_soon}}</a></li>
+          <li class="mp-studio"><a href="#pathways"><svg data-path-art="studio" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M54 240a46 46 0 0 1 92 0z"/></svg>{{studio_name}} · {{studio_ages}}</a></li>
         </ul>
       </div>
       <div class="micro-side">
         <div class="micro-timeline" aria-hidden="true">
           <svg class="mt-line" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 H 100" fill="none" vector-effect="non-scaling-stroke"/></svg>
-          <div class="mt-step mt-now"><i class="mt-dot"></i><b>Spring beta</b><span>{{opening_long}}</span></div>
-          <div class="mt-step mt-next"><i class="mt-dot"></i><b>Fall 2027</b><span>Waitlist</span></div>
+          <div class="mt-step mt-now"><i class="mt-dot"></i><b>{{microschool.copy.opening.beta}}</b><span>{{opening_long}}</span></div>
+          <div class="mt-step mt-next"><i class="mt-dot"></i><b>{{microschool.copy.opening.nextDate}}</b><span>{{microschool.copy.opening.nextStatus}}</span></div>
         </div>
         <div class="microschool-actions">
-          <a class="btn btn-primary" href="#visit" data-program-cta="microschool" data-magnetic><span>Request a Fall 2027 waitlist place</span><i class="btn-dot"></i></a>
-          <a class="btn btn-ghost" href="#day">See a {{sample_day}} in The Studio</a>
+          <a class="btn btn-primary" href="#visit" data-program-cta="microschool" data-magnetic><span>{{microschool.copy.opening.request}}</span><i class="btn-dot"></i></a>
+          <a class="btn btn-ghost" href="#day">{{microschool.copy.opening.sample}}</a>
         </div>
       </div>
     </div>
     <!-- The stem: the microschool card grows into its two pathways below. -->
-    <a class="micro-stem" href="#pathways"><span>Inside the microschool: two pathways</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="micro-stem" href="#pathways"><span>{{microschool.copy.opening.pathwayLink}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -53,17 +53,17 @@
   <div class="wrap">
     <div class="paths-head">
       <div>
-        <p class="eyebrow paths-eyebrow"><span class="program-num" aria-hidden="true">03</span>Microschool · two pathways, one door</p>
-        <h2 class="h2" id="paths-title" data-split>Choose a <em>pathway</em> in our microschool.</h2>
+        <p class="eyebrow paths-eyebrow"><span class="program-num" aria-hidden="true">03</span>{{microschool.copy.pathways.eyebrow}}</p>
+        <h2 class="h2" id="paths-title" data-split>{{rich:microschool.copy.pathways.title}}</h2>
       </div>
-      <p class="sub">Our logo is a door with a rising sun. In The Hatch, the sun is just peeking; in The Studio, it is fully up.</p>
+      <p class="sub">{{microschool.copy.pathways.intro}}</p>
     </div>
     <div class="paths-grid">
       <article class="path path-hatch" data-path="hatch" aria-labelledby="path-hatch-title">
         <figure class="path-photo"><img data-photo="{{photo:microschool.hatch.photo}}" sizes="(max-width: 767px) 100vw, 640px" alt="{{microschool.hatch.photoAlt}}" loading="lazy"><!--@hatch-stamp--></figure>
         <div class="path-body">
-          <p class="path-age"><svg class="path-mark" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M58.6 240A46 46 0 0 1 141.4 240z"/></svg>Ages 2–6</p>
-          <h3 id="path-hatch-title">The Hatch</h3>
+          <p class="path-age"><svg data-path-art="hatch" class="path-mark" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M58.6 240A46 46 0 0 1 141.4 240z"/></svg>Ages {{hatch_ages}}</p>
+          <h3 id="path-hatch-title">{{hatch_name}}</h3>
           <!--@path-words:hatch-->
           <p class="path-text">{{microschool.hatch.text}}</p>
           <!--@hatch-soon-note-->
@@ -73,8 +73,8 @@
       <article class="path path-studio" data-path="studio" aria-labelledby="path-studio-title">
         <figure class="path-photo"><img data-photo="{{photo:microschool.studio.photo}}" sizes="(max-width: 767px) 100vw, 640px" alt="{{microschool.studio.photoAlt}}" loading="lazy"></figure>
         <div class="path-body">
-          <p class="path-age"><svg class="path-mark" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M54 240a46 46 0 0 1 92 0z"/></svg>Ages 7–12</p>
-          <h3 id="path-studio-title">The Studio</h3>
+          <p class="path-age"><svg data-path-art="studio" class="path-mark" viewBox="0 0 200 240" aria-hidden="true" focusable="false"><path fill="#3B5E1A" d="M0 240V100a100 100 0 0 1 200 0v140h-26V100a74 74 0 0 0-148 0v140z"/><path fill="#B78B4F" d="M54 240a46 46 0 0 1 92 0z"/></svg>Ages {{studio_ages}}</p>
+          <h3 id="path-studio-title">{{studio_name}}</h3>
           <!--@path-words:studio-->
           <p class="path-text">{{microschool.studio.text}}</p>
           <a class="btn path-btn" href="#visit" data-path-cta="studio" data-program-cta="microschool"><span>{{microschool.studio.button}}</span><i class="btn-dot"></i></a>
@@ -83,15 +83,15 @@
     </div>
     <div class="age-helper">
       <div class="age-q">
-        <label for="age-range">How old is your child?</label>
-        <p class="age-value"><output id="age-out" for="age-range">–</output><span>years old</span></p>
+        <label for="age-range">{{microschool.copy.pathways.ageQuestion}}</label>
+        <p class="age-value"><output id="age-out" for="age-range">–</output><span>{{microschool.copy.pathways.ageUnit}}</span></p>
       </div>
       <div class="age-track">
         <input id="age-range" type="range" min="2" max="12" step="1" value="4">
         <div class="age-ticks" aria-hidden="true"><span style="--p:0">2</span><span style="--p:.1">3</span><span style="--p:.2">4</span><span style="--p:.3">5</span><span style="--p:.4">6</span><span style="--p:.5">7</span><span style="--p:.6">8</span><span style="--p:.7">9</span><span style="--p:.8">10</span><span style="--p:.9">11</span><span style="--p:1">12</span></div>
-        <div class="age-zones" aria-hidden="true"><span class="zone-hatch">The Hatch · 2–6</span><span class="zone-studio">The Studio · 7–12</span></div>
+        <div class="age-zones" aria-hidden="true"><span class="zone-hatch">{{hatch_name}} · {{hatch_ages}}</span><span class="zone-studio">{{studio_name}} · {{studio_ages}}</span></div>
       </div>
-      <p class="age-note" role="status" aria-live="polite">Slide to your child’s age to see which pathway fits.</p>
+      <p class="age-note" role="status" aria-live="polite">{{microschool.copy.pathways.ageHint}}</p>
     </div>
   </div>
 </section>
@@ -102,41 +102,38 @@
 <!-- 07 · Mornings / afternoons -->
 <section class="world" id="world" aria-labelledby="world-title">
   <div class="wrap">
-    <h2 class="h2" id="world-title" data-split>Minds in the <em>morning</em>. The <em>world</em> in the afternoon.</h2>
+    <h2 class="h2" id="world-title" data-split>{{rich:microschool.copy.week.title}}</h2>
     <div class="compare">
       <figure class="compare-a"><img data-photo="{{photo:microschool.afternoon.photo}}" sizes="(max-width: 1023px) 100vw, 1100px" alt="{{microschool.afternoon.photoAlt}}" loading="lazy"></figure>
       <figure class="compare-b"><img data-photo="{{photo:microschool.morning.photo}}" sizes="(max-width: 1023px) 100vw, 1100px" alt="{{microschool.morning.photoAlt}}" loading="lazy"></figure>
-      <div class="compare-cap cap-b"><p class="cap-kicker">Microschool mornings</p><p>{{microschool.morning.text}}</p></div>
-      <div class="compare-cap cap-a"><p class="cap-kicker">Microschool afternoons</p><p>{{microschool.afternoon.text}}</p></div>
-      <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare morning and afternoon photos">
+      <div class="compare-cap cap-b"><p class="cap-kicker">{{microschool.copy.week.morning}}</p><p>{{microschool.morning.text}}</p></div>
+      <div class="compare-cap cap-a"><p class="cap-kicker">{{microschool.copy.week.afternoon}}</p><p>{{microschool.afternoon.text}}</p></div>
+      <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="{{microschool.copy.week.compare}}">
       <div class="compare-handle" aria-hidden="true"><span class="knob"><svg><use href="#d-sun"/></svg></span></div>
     </div>
     <div class="week-overview">
       <div class="week-head">
-        <h3>A week in the <em>microschool</em></h3>
-        <p class="week-legend" aria-hidden="true"><i class="after-dot"></i>also open after school</p>
+        <h3>{{rich:microschool.copy.week.overview}}</h3>
+        <p class="week-legend" aria-hidden="true"><i class="after-dot"></i>{{microschool.copy.week.legend}}</p>
       </div>
       <!--@week-rhythm-->
-      <p><i class="after-dot" aria-hidden="true"></i>Ask about <a class="link" href="/enrichment/">joining activities after school</a> {{open_days}}.</p>
+      <p><i class="after-dot" aria-hidden="true"></i>{{rich:microschool.copy.week.invitation}}</p>
     </div>
     <ul class="tiles">
-      <li class="tile"><img data-photo="hens" sizes="(max-width: 767px) 50vw, 300px" alt="A child feeding hens on a grassy hill" loading="lazy"><span class="pill">The farm</span><p>Animals, soil and the patience of growing things.</p></li>
-      <li class="tile"><img data-photo="flight" sizes="(max-width: 767px) 50vw, 300px" alt="Children in a flight simulator" loading="lazy"><span class="pill">The flight deck</span><p>Real cockpits, real questions, new dreams.</p></li>
-      <li class="tile"><img data-photo="cooking" sizes="(max-width: 767px) 50vw, 300px" alt="Children preparing food together" loading="lazy"><span class="pill">The kitchen</span><p>Measuring, mixing and taking care of others.</p></li>
-      <li class="tile"><img data-photo="capitol" sizes="(max-width: 767px) 50vw, 300px" alt="A toddler looking up at the Lincoln statue at the Nebraska State Capitol" loading="lazy"><span class="pill">The capitol</span><p>Leadership and self-governance, up close.</p></li>
+      <!--@experiences-->
     </ul>
   </div>
 </section>
 
 <!-- 06 · A day at EP: the sun-dial -->
-<details class="wrap schedule-summary"><summary>View the sample Thursday schedule at a glance</summary><ol><!--@day-summary--></ol></details>
+<details class="wrap schedule-summary"><summary>{{microschool.copy.day.summary}}</summary><ol><!--@day-summary--></ol></details>
 <section class="day has-grid" id="day" aria-labelledby="day-title" data-sprout>
   <div class="day-pin">
     <div class="wrap day-inner">
       <div class="day-head">
-        <p class="eyebrow">A day at EP · 9:00 to 4:00, open mic 4:00 to 5:00</p>
-        <h2 class="h2" id="day-title">Follow the <em>sun</em> through a {{sample_day}}</h2>
-        <p class="day-note">A sample {{sample_day}} in <strong>The Studio</strong> (ages 7–12): podcast and humane tech day. From 4 to 5 PM, other children join us as <a class="link" href="/enrichment/#enr-podcast">{{sample_day}} enrichment</a>. Times are illustrative.</p>
+        <p class="eyebrow">{{microschool.copy.day.eyebrow}}</p>
+        <h2 class="h2" id="day-title">{{rich:microschool.copy.day.title}}</h2>
+        <p class="day-note">{{rich:microschool.copy.day.introLead}} <a class="link" href="/enrichment/#enr-podcast">{{microschool.copy.day.enrichmentLink}}</a>. {{microschool.copy.day.introEnd}}</p>
       </div>
       <svg class="sundial" viewBox="0 0 1000 200" aria-hidden="true">
         <path class="sun-arc" d="M40 190 C 220 -30, 780 -30, 960 190" fill="none"/>
@@ -156,15 +153,15 @@
 <!-- 04 · What kind of learner -->
 <section class="learner" id="learner" aria-labelledby="learner-title">
   <div class="wrap">
-    <h2 class="h2" id="learner-title" data-split>What kind of learner is your <em>child</em>?</h2>
-    <p class="sub">Explore how children with different interests learn in the microschool.</p>
+    <h2 class="h2" id="learner-title" data-split>{{rich:microschool.copy.learner.title}}</h2>
+    <p class="sub">{{microschool.copy.learner.intro}}</p>
     <div class="chips" role="group" aria-label="Learner types">
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="builder" style="--tint:#E8EFE0"><svg aria-hidden="true"><use href="#i-builder"/></svg><span>The builder</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="talker" style="--tint:#F7E6C4"><svg aria-hidden="true"><use href="#i-talker"/></svg><span>The talker</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="explorer" style="--tint:#DCE8E6"><svg aria-hidden="true"><use href="#i-explorer"/></svg><span>The explorer</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="artist" style="--tint:#F3E3D6"><svg aria-hidden="true"><use href="#i-artist"/></svg><span>The artist</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="thinker" style="--tint:#E6E2EE"><svg aria-hidden="true"><use href="#i-thinker"/></svg><span>The deep thinker</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
-      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="littlest" style="--tint:#EEF0DF"><svg aria-hidden="true"><use href="#i-sprout"/></svg><span>The littlest one</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="builder" data-profile="{{microschool.learners.builder.text}}" style="--tint:#E8EFE0"><svg aria-hidden="true"><use href="#{{microschool.learners.builder.icon}}"/></svg><span>{{microschool.learners.builder.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="talker" data-profile="{{microschool.learners.talker.text}}" style="--tint:#F7E6C4"><svg aria-hidden="true"><use href="#{{microschool.learners.talker.icon}}"/></svg><span>{{microschool.learners.talker.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="explorer" data-profile="{{microschool.learners.explorer.text}}" style="--tint:#DCE8E6"><svg aria-hidden="true"><use href="#{{microschool.learners.explorer.icon}}"/></svg><span>{{microschool.learners.explorer.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="artist" data-profile="{{microschool.learners.artist.text}}" style="--tint:#F3E3D6"><svg aria-hidden="true"><use href="#{{microschool.learners.artist.icon}}"/></svg><span>{{microschool.learners.artist.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="thinker" data-profile="{{microschool.learners.thinker.text}}" style="--tint:#E6E2EE"><svg aria-hidden="true"><use href="#{{microschool.learners.thinker.icon}}"/></svg><span>{{microschool.learners.thinker.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
+      <button class="chip" type="button" aria-expanded="false" aria-controls="learner-panel" data-learner="littlest" data-profile="{{microschool.learners.littlest.text}}" style="--tint:#EEF0DF"><svg aria-hidden="true"><use href="#{{microschool.learners.littlest.icon}}"/></svg><span>{{microschool.learners.littlest.title}}</span><svg class="chip-chev" aria-hidden="true"><use href="#d-chev"/></svg></button>
     </div>
     <div class="learner-panel" id="learner-panel" role="region" aria-live="polite" hidden>
       <div class="learner-card">
@@ -172,7 +169,7 @@
         <div>
           <p class="learner-kicker"></p>
           <p class="learner-text"></p>
-          <a class="link" href="#day">See it in the day ↓</a>
+          <a class="link" href="#day">{{microschool.copy.learner.dayLink}}</a>
         </div>
       </div>
     </div>
@@ -182,8 +179,8 @@
 <!-- 09 · Eleven domains: seed packets -->
 <section class="domains" id="domains" aria-labelledby="domains-title" data-sprout>
   <div class="wrap">
-    <h2 class="h2" id="domains-title" data-split>Eleven subjects. One <em>curious</em> child.</h2>
-    <p class="sub">We want children who can solve an equation, write a strong essay, cook a meal, run a small business and speak with confidence.</p>
+    <h2 class="h2" id="domains-title" data-split>{{rich:microschool.copy.subjects.title}}</h2>
+    <p class="sub">{{microschool.copy.subjects.intro}}</p>
     <ul class="packets">
       <!--@subjects-->
     </ul>
@@ -202,7 +199,7 @@
 <!-- 14 · FAQ -->
 
 
-<p class="wrap micro-questions">Questions about the microschool? <a class="link" href="mailto:{{email}}">Email us</a>.</p>
+<p class="wrap micro-questions">{{microschool.copy.subjects.contactQuestion}} <a class="link" href="mailto:{{email}}">{{microschool.copy.subjects.emailLink}}</a>.</p>
 
 <!-- Growth line: drawn down the page by JS -->
 <div class="growth" aria-hidden="true"><svg class="growth-svg"><path class="growth-path"/></svg><div class="growth-leaves"></div></div>

@@ -6,13 +6,13 @@
 // - age:      only what the family entered on the slider (never invented)
 // All visible text (slider note, form line) is derived from these in one
 // render(), so nothing can disagree.
+import { copy } from '../content/microschool.json';
+import { esc } from './escape-html.js';
+import { HATCH_LAST_AGE, PATHS } from './pathway-settings.js';
+
 const STORE_KEY = 'ep-pathway';
 const AGE_KEY = 'ep-child-age';
-export const PATHS = {
-  hatch: { name: 'The Hatch', ages: '2–6', status: 'coming soon' },
-  studio: { name: 'The Studio', ages: '7–12' },
-};
-export const pathFor = (age) => (Number(age) <= 6 ? 'hatch' : 'studio');
+export const pathFor = (age) => (Number(age) <= HATCH_LAST_AGE ? 'hatch' : 'studio');
 
 const state = { preview: null, selected: null, age: null };
 let render = () => {};
@@ -47,14 +47,15 @@ export function initPathways({ gsap, reduce }) {
     }
     if (state.age) {
       const key = pathFor(state.age);
-      const edge = { 6: ' Turning 7 this year?', 7: ' Just turned 7?' }[state.age];
+      const nextAge = HATCH_LAST_AGE + 1;
+      const edge = { [HATCH_LAST_AGE]: ` Turning ${nextAge} this year?`, [nextAge]: ` Just turned ${nextAge}?` }[state.age];
       out.textContent = state.age;
       helper.dataset.path = key;
-      note.innerHTML = `Your child would join <strong>${PATHS[key].name}${PATHS[key].status ? ` · ${PATHS[key].status}` : ''}</strong>.${edge ? `${edge} Talk to us, and we’ll find the right fit.` : ''}`;
+      note.innerHTML = `Your child would join <strong>${esc(PATHS[key].name)}${PATHS[key].status ? ` · ${PATHS[key].status}` : ''}</strong>.${edge ? `${edge} Talk to us, and we’ll find the right fit.` : ''}`;
     } else {
       out.textContent = '–';
       delete helper.dataset.path;
-      note.textContent = 'Slide to your child’s age to see which pathway fits.';
+      note.textContent = copy.pathways.ageHint;
     }
     renderForm();
   };
@@ -116,8 +117,8 @@ function renderForm() {
   const key = ageSelect.value ? pathFor(ageSelect.value) : state.selected;
   if (document.getElementById('f-program').value !== 'microschool' || !key) { line.hidden = true; return; }
   line.innerHTML = ageSelect.value
-    ? `Your child would join <strong>${PATHS[key].name}</strong> (ages ${PATHS[key].ages}).`
-    : `You’re interested in <strong>${PATHS[key].name}</strong> (ages ${PATHS[key].ages}).`;
+    ? `Your child would join <strong>${esc(PATHS[key].name)}</strong> (ages ${PATHS[key].ages}).`
+    : `You’re interested in <strong>${esc(PATHS[key].name)}</strong> (ages ${PATHS[key].ages}).`;
   line.hidden = false;
 }
 

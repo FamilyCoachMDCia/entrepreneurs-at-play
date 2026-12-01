@@ -1,6 +1,9 @@
+import { HATCH_LAST_AGE } from './pathway-settings.js';
 import { currentPathway } from './pathways.js';
 import { SITE } from './site-facts.js';
 import { takeProgramChoice } from './transitions.js';
+import { copy as siteCopy } from '../content/site.json';
+import { BRAND_NAME } from './pages.js';
 
 // Chrome around the content: ticker, nav, menu, magnetic buttons,
 // anchor scrolling, the visit form and copy-to-clipboard.
@@ -100,7 +103,7 @@ function menu({ lenis }) {
   let closing = 0;
   const set = (open, { restoreFocus = true, animate = true } = {}) => {
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.setAttribute('aria-label', open ? siteCopy.menu.close : siteCopy.menu.toggle);
     document.body.classList.toggle('menu-open', open);
     behind().forEach((el) => { el.inert = open; });
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -191,7 +194,7 @@ function magnetic({ gsap }) {
 // wins (transitions.js carries it over).
 const NO_CHILD = ['general', 'partner', 'summer'];
 // Programs with their own age range (the microschool takes 2â€“12).
-const AGES = { golf: [8, 12], hatch: [2, 6] };
+const AGES = { golf: [8, 12], hatch: [2, HATCH_LAST_AGE] };
 const samePage = (a) => new URL(a.href, location.href).pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
 
 function form() {
@@ -205,6 +208,7 @@ function form() {
   const picks = [...form.querySelectorAll('input[name="program-pick"]')];
   const summary = form.querySelector('.form-summary');
   const more = form.querySelector('.pick-more');
+  const copy = siteCopy.form;
 
   // The program chips mirror the hidden select (the source of truth): a chip
   // writes the select; every select change (chip, CTA) repaints the chips.
@@ -214,10 +218,10 @@ function form() {
     const chosen = picks.find((r) => r.checked);
     if (more && chosen && more.contains(chosen)) more.open = true;
     if (!summary) return;
-    if (!program.value) { summary.textContent = 'Pick a program above.'; return; }
+    if (!program.value) { summary.textContent = copy.programHint; return; }
     const strong = document.createElement('strong');
     strong.textContent = program.selectedOptions[0].textContent;
-    summary.replaceChildren('Your request: ', strong);
+    summary.replaceChildren(copy.summaryPrefix + ' ', strong);
   };
   picks.forEach((r) => r.addEventListener('change', () => {
     if (!r.checked) return;
@@ -238,7 +242,7 @@ function form() {
     });
     if (age.selectedOptions[0]?.disabled) age.value = '';
     ageNote.hidden = !restricted;
-    ageNote.textContent = restricted ? `This program is for ages ${min}â€“${max}.` : '';
+    ageNote.textContent = restricted ? copy.ageRestriction.replaceAll('{min}', min).replaceAll('{max}', max) : '';
     age.dispatchEvent(new Event('change'));
   };
 
@@ -267,28 +271,36 @@ function form() {
     return { choice, body };
   };
 
+  function hasProgram() {
+    if (program.value) return true;
+    status.textContent = copy.programHint;
+    picks[0]?.focus();
+    return false;
+  }
+
   form.querySelector('.copy-request').addEventListener('click', async () => {
-    if (!form.reportValidity()) return;
+    if (!hasProgram() || !form.reportValidity()) return;
     const { body } = requestText();
     const draft = `To: ${SITE.email}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(draft);
-      status.textContent = 'Request copied. Paste it into your email app and send it to ' + SITE.email;
+      status.textContent = copy.copied + ' ' + SITE.email;
     } catch {
       const fallback = form.querySelector('.request-fallback');
       fallback.hidden = false;
       fallback.value = draft;
       fallback.focus();
       fallback.select();
-      status.textContent = 'Copy the selected request into your email app.';
+      status.textContent = copy.copyFallback;
     }
   });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!hasProgram()) return;
     const { choice, body } = requestText();
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Entrepreneurs at Play: ${choice}`)}&body=${encodeURIComponent(body)}`;
-    status.textContent = `If your email app opened, press Send there. You can also write to ${SITE.email}.`;
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`${BRAND_NAME}: ${choice}`)}&body=${encodeURIComponent(body)}`;
+    status.textContent = `${copy.emailOpened} ${SITE.email}.`;
   });
 
   const valid = (v) => !!v && [...program.options].some((o) => o.value === v);
@@ -361,6 +373,7 @@ function subnav({ ScrollTrigger }) {
 function copy() {
   const isTouch = matchMedia('(pointer: coarse)').matches;
   document.querySelectorAll('[data-copy]').forEach((btn) => {
+    const label = btn.textContent;
     const status = btn.parentElement.querySelector('.copy-status');
     const say = (msg) => { if (status) status.textContent = msg; };
     btn.addEventListener('click', async () => {
@@ -368,7 +381,7 @@ function copy() {
         await navigator.clipboard.writeText(btn.dataset.copy);
         btn.textContent = 'Copied!';
         say('');
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+        setTimeout(() => { btn.textContent = label; }, 1800);
       } catch {
         const link = btn.parentElement.querySelector('.visit-email');
         if (link) {

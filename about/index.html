@@ -22,11 +22,11 @@
     <svg class="ad ad-4"><use href="#d-sparkle"/></svg>
   </div>
   <div class="wrap about-top-inner">
-    <p class="about-kicker">We are</p>
-    <h1 class="about-title" id="about-title">Entrepreneurs <em>at Play</em></h1>
+    <p class="about-kicker">{{about.copy.opening.kicker}}</p>
+    <h1 class="about-title" id="about-title">{{brand_html}}</h1>
     <p class="about-line">{{site.tagline}}</p>
     <p class="about-lede">{{about.lede}}</p>
-    <p class="about-shortcuts"><a class="link" href="#founder">Meet the founder</a> · <a class="link" href="#partners">Partner with us</a></p>
+    <p class="about-shortcuts"><a class="link" href="#founder">{{about.copy.opening.founder}}</a> · <a class="link" href="#partners">{{about.copy.opening.partners}}</a></p>
   </div>
 </section>
 
@@ -35,29 +35,29 @@
 <!-- What's in a name -->
 <section class="name" id="name" aria-labelledby="name-title">
   <div class="wrap">
-    <p class="eyebrow">What’s in a name</p>
-    <h2 class="h2" id="name-title" data-split>What’s in a <em>name?</em></h2>
-    <p class="sub">Why are we called Entrepreneurs at Play? Because entrepreneurs are versatile, never one-dimensional. And play is a child’s work.</p>
+    <p class="eyebrow">{{about.copy.name.eyebrow}}</p>
+    <h2 class="h2" id="name-title" data-split>{{rich:about.copy.name.title}}</h2>
+    <p class="sub">{{about.copy.name.intro}}</p>
     <div class="name-eq">
       <article class="name-card name-ent">
         <h3>Entrepreneurs</h3>
-        <p class="name-def">bold risk-takers who learn by doing</p>
-        <ul><li>Builders, creators and connectors</li><li>Endlessly curious</li><li>See opportunity in every challenge</li></ul>
+        <p class="name-def">{{about.copy.name.entrepreneurDefinition}}</p>
+        <ul><li>{{about.copy.name.entrepreneurFirst}}</li><li>{{about.copy.name.entrepreneurSecond}}</li><li>{{about.copy.name.entrepreneurThird}}</li></ul>
       </article>
       <span class="name-op"><span class="sr-only">plus</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 C 23 18, 25 30, 24 41"/><path d="M7 25 C 18 23, 30 25, 41 23"/></svg></span>
       <article class="name-card name-play">
         <h3>at <em>Play</em></h3>
-        <p class="name-def">where curiosity leads the way</p>
-        <ul><li>How children learn best</li><li>Starts with what kids love</li><li>Grows the whole child</li></ul>
+        <p class="name-def">{{about.copy.name.playDefinition}}</p>
+        <ul><li>{{about.copy.name.playFirst}}</li><li>{{about.copy.name.playSecond}}</li><li>{{about.copy.name.playThird}}</li></ul>
       </article>
       <span class="name-op"><span class="sr-only">equals</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18 C 18 16, 30 19, 41 17"/><path d="M7 31 C 18 29, 30 32, 41 30"/></svg></span>
-      <p class="name-result" data-split>Kids who are curious, bold and versatile, playing their way into real solutions.</p>
+      <p class="name-result" data-split>{{about.copy.name.result}}</p>
     </div>
     <div class="name-stat">
-      <p class="stat-n"><span class="sr-only">39%</span><span aria-hidden="true"><span data-count="39">39</span>%</span></p>
+      <p class="stat-n"><span class="sr-only">{{about.statPercent}}%</span><span aria-hidden="true"><span data-count="{{about.statPercent}}">{{about.statPercent}}</span>%</span></p>
       <div>
-        <p>of workers’ core skills are expected to change by 2030. Creative thinking, resilience, flexibility and curiosity are rising in importance. Exactly what entrepreneurs at play practice every day.</p>
-        <p class="name-source">World Economic Forum · <a class="link" href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">Future of Jobs Report 2025</a></p>
+        <p>{{about.copy.name.statNote}}</p>
+        <p class="name-source">{{about.copy.name.statSource}} · <a class="link" href="{{about.copy.name.statUrl}}" target="_blank" rel="noopener">{{about.copy.name.statLink}}</a></p>
       </div>
     </div>
   </div>
@@ -66,9 +66,9 @@
 <!-- What we believe (Dr. Che's philosophy, November 2026) -->
 <section class="beliefs" id="believe" aria-labelledby="believe-title">
   <div class="wrap">
-    <p class="eyebrow">What we believe</p>
-    <h2 class="h2" id="believe-title" data-split>A new way of seeing <em>children.</em></h2>
-    <p class="sub">Children growing up in the 21st century need to be more human than any generation before them. They need to think, adapt and solve real problems with their hearts, hands and imaginations.</p>
+    <p class="eyebrow">{{about.copy.beliefs.eyebrow}}</p>
+    <h2 class="h2" id="believe-title" data-split>{{rich:about.copy.beliefs.title}}</h2>
+    <p class="sub">{{about.copy.beliefs.intro}}</p>
     <ol class="belief-list">
       <!--@beliefs-->
     </ol>
@@ -78,30 +78,30 @@
 <!-- We help kids CREATE flow -->
 <section class="create" id="create" aria-labelledby="create-title" data-sprout>
   <div class="wrap">
-    <p class="eyebrow">What we grow in every child</p>
-    <h2 class="h2" id="create-title" data-split>We help kids <em>CREATE</em> flow.</h2>
-    <p class="sub">Play is the work of childhood, and the city is our classroom. Tap a letter to open it.</p>
+    <p class="eyebrow">{{about.copy.create.eyebrow}}</p>
+    <h2 class="h2" id="create-title" data-split>{{rich:about.copy.create.title}}</h2>
+    <p class="sub">{{about.copy.create.intro}}</p>
     <ul class="packets packets-create">
       <!--@create-packets-->
     </ul>
     <div class="flow-grid">
       <div class="flow-why" data-reveal>
-        <h3>Why flow?</h3>
-        <p>Flow is that feeling of being so absorbed in something you love that time disappears. Psychologist Mihaly Csikszentmihalyi named it.</p>
-        <p class="flow-hand">We spark it in childhood, so kids seek it for life.</p>
+        <h3>{{about.copy.create.why}}</h3>
+        <p>{{about.copy.create.whyText}}</p>
+        <p class="flow-hand">{{about.copy.create.whyNote}}</p>
       </div>
       <div class="flow-how" data-reveal>
-        <h3>How we build it</h3>
+        <h3>{{about.copy.create.how}}</h3>
         <ul>
-          <li>Kids learn through real-life projects.</li>
-          <li>Failure and success are both welcome teachers.</li>
-          <li>We help kids find what unleashes their imagination and joy.</li>
-          <li>Play sits at the center of work, even hard work.</li>
+          <li>{{about.copy.create.howFirst}}</li>
+          <li>{{about.copy.create.howSecond}}</li>
+          <li>{{about.copy.create.howThird}}</li>
+          <li>{{about.copy.create.howFourth}}</li>
         </ul>
       </div>
     </div>
-    <p class="flow-band"><span class="sr-only">Ingredients baked into our day: </span><span>Learn</span><i aria-hidden="true">→</i><span>Explore</span><i aria-hidden="true">→</i><span>Aspire</span><i aria-hidden="true">→</i><span>Play</span></p>
-    <p class="create-note">CREATE is also the name of our maker afternoon. <a class="link" href="/enrichment/#enr-create">See CREATE after school</a></p>
+    <p class="flow-band"><span class="sr-only">Ingredients baked into our day: </span><span>{{about.copy.create.learn}}</span><i aria-hidden="true">→</i><span>{{about.copy.create.explore}}</span><i aria-hidden="true">→</i><span>{{about.copy.create.aspire}}</span><i aria-hidden="true">→</i><span>{{about.copy.create.play}}</span></p>
+    <p class="create-note">{{about.copy.create.note}} <a class="link" href="/enrichment/#enr-create">{{about.copy.create.link}}</a></p>
   </div>
 </section>
 
@@ -111,9 +111,9 @@
 <section class="apart" id="apart" aria-labelledby="apart-title" data-sprout>
   <div class="wrap apart-head">
     <div>
-      <p class="eyebrow">What makes us stand out</p>
-      <h2 class="h2" id="apart-title" data-split>Nine things that set <em>EP</em> apart</h2>
-      <p class="sub">Strong academics every morning. Then real-world learning most kids never get.</p>
+      <p class="eyebrow">{{about.copy.apart.eyebrow}}</p>
+      <h2 class="h2" id="apart-title" data-split>{{rich:about.copy.apart.title}}</h2>
+      <p class="sub">{{about.copy.apart.intro}}</p>
     </div>
     <div class="carousel-nav">
       <button class="round-btn" type="button" data-carousel="prev" aria-label="Previous"><svg class="flip-x" aria-hidden="true"><use href="#d-chev"/></svg></button>
@@ -135,14 +135,14 @@
 <section class="familycoach" id="familycoachmd" aria-labelledby="familycoach-title">
   <div class="wrap familycoach-grid">
     <div class="familycoach-copy">
-      <p class="fc-lockup"><img src="/logo/familycoachmd-logo.svg" alt="FamilyCoachMD" width="130" height="43" loading="lazy"><span class="fc-lockup-word" aria-hidden="true">Entrepreneurs <em>at Play</em></span></p>
-      <h2 class="h2" id="familycoach-title" data-split>An academic wing of <em>FamilyCoachMD</em></h2>
-      <p class="sub">Dr. Larisa Che founded FamilyCoachMD to support children and the adults who care for them through psychiatry, family coaching, parenting courses and school consulting.</p>
-      <p class="sub">Entrepreneurs at Play is its education program. Through enrichment, summer camp and the microschool, children build confidence, practice working with others and learn by doing.</p>
-      <a href="https://www.familycoachmd.com/#about" class="btn btn-primary"><span>Meet Dr. Che and FamilyCoachMD</span><span aria-hidden="true">↗</span></a>
+      <p class="fc-lockup"><img src="{{family_mark}}" alt="FamilyCoachMD" width="130" height="43" loading="lazy"><span class="fc-lockup-word" aria-hidden="true">{{brand_html}}</span></p>
+      <h2 class="h2" id="familycoach-title" data-split>{{rich:about.copy.family.title}}</h2>
+      <p class="sub">{{about.copy.family.bio}}</p>
+      <p class="sub">{{about.copy.family.program}}</p>
+      <a href="{{about.copy.family.aboutUrl}}" class="btn btn-primary"><span>{{about.copy.family.button}}</span><span aria-hidden="true">↗</span></a>
       <!--social-links-->
     </div>
-    <a class="family-book-link" href="https://www.familycoachmd.com/#ep">
+    <a class="family-book-link" href="{{about.copy.family.epUrl}}">
       <span class="family-book-stage" aria-hidden="true">
         <span class="family-book">
           <span class="family-book-page"><svg class="book-mark"><use href="#i-sprout"/></svg></span>
@@ -150,13 +150,13 @@
             <span class="family-book-face family-book-front">
               <svg><use href="#i-sprout"/></svg>
               <strong class="family-book-brand">FamilyCoachMD</strong>
-              <small>Psychiatry · Family coaching · Education</small>
+              <small>{{about.copy.family.bookLine}}</small>
             </span>
             <span class="family-book-face family-book-back"><svg class="book-mark"><use href="#d-sun"/></svg></span>
           </span>
         </span>
       </span>
-      <span class="family-book-label">See EP on FamilyCoachMD <span aria-hidden="true">↗</span></span>
+      <span class="family-book-label">{{about.copy.family.bookLink}} <span aria-hidden="true">↗</span></span>
     </a>
   </div>
 </section>
@@ -166,15 +166,15 @@
   <div class="wrap">
     <div class="partners-card">
       <div class="partners-copy">
-        <p class="eyebrow">Working together</p>
-        <h2 class="h2" id="partners-title" data-split>Partners are our <em>teachers.</em></h2>
-        <p>Local businesses and institutions of excellence are EP’s classroom. When you open your doors, children see what real work, real craft and real community look like.</p>
-        <p>In return, we put your name in front of our whole community: on our website and social media, at the end of every podcast episode, at family showcases and in our newsletter.</p>
-        <a class="btn btn-primary" href="#visit" data-program-cta="partner"><span>Partner with us</span><i class="btn-dot"></i></a>
+        <p class="eyebrow">{{about.copy.partners.eyebrow}}</p>
+        <h2 class="h2" id="partners-title" data-split>{{rich:about.copy.partners.title}}</h2>
+        <p>{{about.copy.partners.intro}}</p>
+        <p>{{about.copy.partners.offer}}</p>
+        <a class="btn btn-primary" href="#visit" data-program-cta="partner"><span>{{about.copy.partners.button}}</span><i class="btn-dot"></i></a>
       </div>
       <div class="partners-seal">
-        <p class="seal" aria-hidden="true"><span>EP</span><strong>Founding<br>Partner</strong></p>
-        <p class="seal-text"><strong>Founding Partner.</strong> Our first partners carry the EP Founding Partner title for as long as we work together.</p>
+        <p class="seal" aria-hidden="true"><span>EP</span><strong>{{about.copy.partners.seal}}<br>{{about.copy.partners.sealSecond}}</strong></p>
+        <p class="seal-text">{{rich:about.copy.partners.sealText}}</p>
       </div>
       <!-- Partner names and logos go here only after each partner agrees in writing. -->
     </div>

@@ -2,13 +2,30 @@
 // <!--@name--> marker in a page with renderPartial(name, pageKey).
 // Node only (reads files); the browser never imports this module.
 import { readFileSync } from 'node:fs';
-import { PAGES, PROGRAM_KEYS, curtainHTML } from '../src/pages.js';
+import { PAGES, PROGRAM_KEYS, BRAND_NAME, BRAND_HTML, curtainHTML } from '../src/pages.js';
 import { SITE, week, openDays } from '../src/site-config.js';
 import { content, esc, rich, safeUrl, themeSettings, SWATCHES, DOOR_DEFAULTS, BACKGROUNDS } from './content.js';
-import { photoName } from './photos.js';
+import { photoName, photoSize } from './photos.js';
+import { artworkUrl } from './artwork.js';
 
 // The copy lives in content/*.json (see build/content.js).
 const { site, home, enrichment, summer, microschool, about } = content;
+const brand = site.brand || {};
+const brandMark = artworkUrl(brand.mark, '/logo/arch-sun-bricks.svg');
+const shareImage = artworkUrl(brand.shareImage, '/og-image.png');
+export function icons() {
+  const icon = artworkUrl(brand.favicon);
+  const touchIcon = artworkUrl(brand.touchIcon, '/apple-touch-icon.png');
+  return (icon
+    ? `<link rel="icon" href="${icon}" type="image/png">`
+    : '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">')
+    + `\n<link rel="apple-touch-icon" href="${touchIcon}">`;
+}
+
+const doorArt = (image, fallback) => image
+  ? `<img class="door-art" src="${artworkUrl(image)}" alt="" loading="lazy">`
+  : fallback;
+
 const pad2 = (n) => String(n).padStart(2, '0');
 const cur = (on) => (on ? ' aria-current="page"' : '');
 const use = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -100,56 +117,59 @@ function themeStyle() {
 function head(key) {
   const p = PAGES[key];
   const url = SITE.url + p.path;
-  const ogTitle = key === 'home' ? `Entrepreneurs at Play · ${site.tagline}` : p.title;
+  const ogTitle = p.shareTitle || (key === 'home' ? `${BRAND_NAME} · ${site.tagline}` : p.title);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="${BACKGROUNDS[themeSettings().background].paper}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+${icons()}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:site_name" content="Entrepreneurs at Play">
+<meta property="og:site_name" content="{{brand_name}}">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(p.description)}">
-<meta property="og:image" content="${SITE.url}/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Entrepreneurs at Play, a FamilyCoachMD program in Omaha">
+<meta property="og:image" content="${SITE.url + shareImage}">${brand.shareImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
+<meta property="og:image:alt" content="${esc(brand.shareAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE.url}/og-image.png">
+<meta name="twitter:image" content="${SITE.url + shareImage}">
 ${themeStyle()}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&display=swap">
 ${key === 'home' ? `<script>(function () { var id = location.hash.slice(1); if (id === 't' + 6) id = 'golf'; var to = ${JSON.stringify(OLD_ANCHORS)}[id]; if (to && to !== '/' + location.hash) location.replace(to); })();</script>\n` : ''}${HEAD_SCRIPT}${key === 'home' ? `
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "Entrepreneurs at Play",
-  "alternateName": "EP, a FamilyCoachMD program",
-  "description": "${p.description}",
-  "email": "{{email}}",
-  "url": "{{url}}/",
-  "areaServed": "Omaha, Nebraska",
-  "founder": { "@type": "Person", "name": "Dr. Larisa Che, MD", "jobTitle": "Board-certified child and adolescent psychiatrist" },
-  "parentOrganization": { "@type": "Organization", "name": "FamilyCoachMD", "url": "https://www.familycoachmd.com/" }
-}
-</script>` : ''}`;
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: BRAND_NAME,
+  alternateName: 'EP, a FamilyCoachMD program',
+  description: p.description,
+  email: SITE.email,
+  url: SITE.url + '/',
+  areaServed: site.copy.footer.city,
+  founder: { '@type': 'Person', name: about.founder.name || 'Dr. Larisa Che, MD', jobTitle: 'Board-certified child and adolescent psychiatrist' },
+  parentOrganization: { '@type': 'Organization', name: 'FamilyCoachMD', url: 'https://www.familycoachmd.com/' },
+}).replace(/</g, '\\u003c')}</script>` : ''}`;
 }
 
 /* ---------- Body start: skip link, icons, curtain, grain ---------- */
 
-const SPRITE = readFileSync(new URL('../src/partials/sprite.svg', import.meta.url), 'utf8');
+export const SPRITE = readFileSync(new URL('../src/partials/sprite.svg', import.meta.url), 'utf8');
+
+function drawings() {
+  return SPRITE.replace(/(<symbol id="([^"]+)" viewBox="([^"]+)">).*?(<\/symbol>)/g, (original, open, id, box, close) => {
+    const replacement = artworkUrl(brand.drawings?.[id]);
+    if (!replacement) return original;
+    const [x, y, width, height] = box.split(' ');
+    return `${open}<image href="${replacement}" x="${x}" y="${y}" width="${width}" height="${height}"/>${close}`;
+  });
+}
 
 function bodyStart(key) {
-  return `<a class="skip" href="#main">Skip to content</a>
+  return `<a class="skip" href="#main">{{site.copy.menu.skip}}</a>
 
 <!-- Doodle sprite: hand-drawn stickers and icons used across the site -->
-${SPRITE}
+${drawings()}
 <!-- Page curtain: covers the page until it is ready when arriving from another page (transitions.js) -->
 ${curtainHTML(key)}
 
@@ -164,24 +184,24 @@ function siteHead(key) {
   const p = PAGES[key];
   return `<!-- Ticker + nav -->
 <header class="site-head" id="site-head">
-  <div class="ticker" role="region" aria-label="Announcements">
+  <div class="ticker" role="region" aria-label="{{site.copy.menu.announcements}}">
     <ul class="ticker-list">
-      <li><a href="/enrichment/#golf">${esc(site.ticker.golf)}</a></li>
-      <li><a href="/enrichment/">${esc(site.ticker.afterSchool)}</a></li>
-      <li><a href="/microschool/#visit" data-program-cta="microschool">${esc(site.ticker.microschool)}</a></li>
+      <li><a href="${esc(safeUrl(site.tickerLinks.golf))}">${esc(site.ticker.golf)}</a></li>
+      <li><a href="${esc(safeUrl(site.tickerLinks.afterSchool))}">${esc(site.ticker.afterSchool)}</a></li>
+      <li><a href="${esc(safeUrl(site.tickerLinks.microschool))}">${esc(site.ticker.microschool)}</a></li>
     </ul>
     <button class="ticker-pause" type="button" aria-pressed="false" aria-label="Pause all motion"><span></span><span></span></button>
   </div>
   <nav class="nav" aria-label="Main">
-    <a href="/" class="nav-brand" aria-label="Entrepreneurs at Play, home"${cur(key === 'home')}>
-      <img class="nav-mark" src="/logo/arch-sun-bricks.svg" alt="" width="58" height="58">
-      <span class="nav-word">Entrepreneurs <em>at Play</em></span>
+    <a href="/" class="nav-brand" aria-label="{{brand_name}}, {{site.navigation.homeLabel}}"${cur(key === 'home')}>
+      <img class="nav-mark" src="${brandMark}" alt="" width="58" height="58">
+      <span class="nav-word">{{brand_html}}</span>
     </a>
     <ul class="nav-links">
-      ${NAV_PAGES.map((k) => `<li><a href="${PAGES[k].path}"${cur(k === key)}>${PAGES[k].name}</a></li>`).join('\n      ')}
+      ${NAV_PAGES.map((k) => `<li><a href="${PAGES[k].path}"${cur(k === key)}>${esc(PAGES[k].name)}</a></li>`).join('\n      ')}
     </ul>
-    <a href="#visit" class="btn btn-primary nav-cta" data-program-cta="${p.cta.program}"><span>${p.cta.label}</span><i class="btn-dot"></i></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    <a href="#visit" class="btn btn-primary nav-cta" data-program-cta="${p.cta.program}"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{site.copy.menu.toggle}}"><span></span><span></span></button>
   </nav>
 </header>`;
 }
@@ -189,12 +209,12 @@ function siteHead(key) {
 // Section shortcuts per page: the sticky row under the page top (subnav)
 // and the "On this page" group of the phone menu.
 const SUBNAV = {
-  microschool: [['#pathways', 'Pathways'], ['#world', 'A week'], ['#day', 'A day'], ['#domains', 'Subjects'], ['#visit', 'Waitlist']],
-  about: [['#name', 'Our name'], ['#believe', 'What we believe'], ['#create', 'CREATE'], ['#apart', 'Nine things'], ['#founder', 'Founder'], ['#familycoachmd', 'FamilyCoachMD'], ['#partners', 'Partners'], ['#visit', 'Contact']],
+  microschool: [['#pathways', microschool.copy.shortcuts.pathways], ['#world', microschool.copy.shortcuts.world], ['#day', microschool.copy.shortcuts.day], ['#domains', microschool.copy.shortcuts.domains], ['#visit', microschool.copy.shortcuts.visit]],
+  about: [['#name', about.copy.shortcuts.name], ['#believe', about.copy.shortcuts.believe], ['#create', about.copy.shortcuts.create], ['#apart', about.copy.shortcuts.apart], ['#founder', about.copy.shortcuts.founder], ['#familycoachmd', about.copy.shortcuts.familycoachmd], ['#partners', about.copy.shortcuts.partners], ['#visit', about.copy.shortcuts.visit]],
   // Enrichment's top already lists each afternoon (day strip), so its row
   // stays one level up; the phone menu still lists the afternoons.
-  enrichment: [['#enrichment', 'Afternoons'], ['#faq', 'FAQ'], ['#visit', 'Request a spot']],
-  summer: [['#summer', 'Summer camp'], ['#summer-favorites', 'Favorites'], ['#visit', 'Get updates']],
+  enrichment: [['#enrichment', enrichment.copy.shortcuts.enrichment], ['#faq', enrichment.copy.shortcuts.faq], ['#visit', enrichment.copy.shortcuts.visit]],
+  summer: [['#summer', summer.copy.shortcuts.summer], ['#summer-favorites', summer.copy.shortcuts.summerFavorites], ['#visit', summer.copy.shortcuts.visit]],
 };
 
 function onThisPage(key) {
@@ -202,47 +222,42 @@ function onThisPage(key) {
   if (key === 'enrichment') {
     return [
       ...openDays().map((d) => [`#${d.anchor}`, d.chip || d.name]),
-      ['#faq', 'FAQ'], ['#visit', 'Request a spot'],
+      ['#faq', enrichment.copy.shortcuts.faq], ['#visit', enrichment.copy.shortcuts.visit],
     ];
   }
-  if (key === 'summer') return [['#summer-favorites', 'All-day favorites'], ['#visit', 'Get updates']];
+  if (key === 'summer') return [['#summer-favorites', summer.copy.shortcuts.mobileFavorites], ['#visit', summer.copy.shortcuts.visit]];
   return [];
 }
 
 // The big blocks at the top of the menu: the three programs, then who we are.
-const MENU_BLOCKS = [
-  ['enrichment', '01 · Try it', 'After-school afternoons, open to all kids'],
-  ['summer', '02 · Go deeper', 'Longer days of hands-on adventure'],
-  ['microschool', '03 · All in', 'Ages 2–12 · Fall 2027 waitlist'],
-  ['about', 'Meet us', 'Our name, what we believe and our founder', 'var(--tint-clay)'],
-];
+const MENU_BLOCKS = [...PROGRAM_KEYS, 'about'];
 
 function menu(key) {
   const p = PAGES[key];
   const here = onThisPage(key);
-  const more = [['/', 'Home', 'home'], ['/about/#partners', 'Partner with us', 'partners']]
+  const more = [['/', site.navigation.homeLabel, 'home'], ['/about/#partners', site.navigation.partners, 'partners']]
     .filter(([, , k]) => k !== key && !(key === 'about' && k === 'partners'));
   return `<nav class="menu" id="menu" aria-label="Main menu" tabindex="-1" data-lenis-prevent hidden>
   <div class="menu-group menu-group-main">
-    <h2>Explore</h2>
+    <h2>{{site.copy.menu.explore}}</h2>
     <ul class="menu-programs">
-      ${MENU_BLOCKS.map(([k, top, line, tint]) => `<li><a href="${PAGES[k].path}" style="--door: ${tint || PAGES[k].tint}"${PROGRAM_KEYS.includes(k) ? toneAttr(k) : ''}${cur(k === key)}><small aria-hidden="true">${top}</small><strong>${PAGES[k].name}</strong><span>${line}</span>${use('d-chev').replace('<svg', '<svg class="menu-go"')}</a></li>`).join('\n      ')}
+      ${MENU_BLOCKS.map((k) => `<li><a href="${PAGES[k].path}" style="--door: ${k === 'about' ? 'var(--tint-clay)' : PAGES[k].tint}"${PROGRAM_KEYS.includes(k) ? toneAttr(k) : ''}${cur(k === key)}><small aria-hidden="true">${esc(site.menuCards[k].kicker)}</small><strong>${esc(PAGES[k].name)}</strong><span>${esc(site.menuCards[k].description)}</span>${use('d-chev').replace('<svg', '<svg class="menu-go"')}</a></li>`).join('\n      ')}
     </ul>
   </div>${here.length ? `
   <div class="menu-group">
-    <h2>On this page</h2>
+    <h2>{{site.copy.menu.onPage}}</h2>
     <ul class="menu-links">
       ${here.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('\n      ')}
     </ul>
   </div>` : ''}
   <div class="menu-group">
-    <h2>More</h2>
+    <h2>{{site.copy.menu.more}}</h2>
     <ul class="menu-links">
-      ${more.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('\n      ')}
+      ${more.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('\n      ')}
     </ul>
   </div>
   <div class="menu-foot">
-    <a href="#visit" class="btn btn-primary" data-program-cta="${p.cta.program}"><span>${p.cta.label}</span><i class="btn-dot"></i></a>
+    <a href="#visit" class="btn btn-primary" data-program-cta="${p.cta.program}"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
     <a class="menu-email" href="mailto:{{email}}">{{email}}</a>
   </div>
 </nav>`;
@@ -254,35 +269,35 @@ function subnav(key) {
 <nav class="subnav" aria-label="On this page">
   <div class="wrap">
     <ul class="subnav-list">
-      ${items.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('\n      ')}
+      ${items.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('\n      ')}
     </ul>
   </div>
 </nav>`;
 }
 
 function siteFoot(key) {
-  const links = [['/', 'Home', 'home'], ...NAV_PAGES.map((k) => [PAGES[k].path, PAGES[k].name, k]), ['/about/#partners', 'Partner with us', ''], ['#visit', 'Contact', '']];
+  const links = [['/', site.navigation.homeLabel, 'home'], ...NAV_PAGES.map((k) => [PAGES[k].path, PAGES[k].name, k]), ['/about/#partners', site.navigation.partners, ''], ['#visit', site.navigation.contact, '']];
   return `<!-- Footer -->
 <footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <img class="foot-mark" src="/logo/arch-sun-bricks.svg" alt="" width="128" height="128" loading="lazy">
-      <p class="foot-word">Entrepreneurs <em>at Play</em></p>
+      <img class="foot-mark" src="${brandMark}" alt="" width="128" height="128" loading="lazy">
+      <p class="foot-word">{{brand_html}}</p>
       <p>${esc(site.footerLine)}</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
-      ${links.map(([href, label, k]) => `<a href="${href}"${cur(k === key)}>${label}</a>`).join('')}
+      ${links.map(([href, label, k]) => `<a href="${href}"${cur(k === key)}>${esc(label)}</a>`).join('')}
     </nav>
     <div class="foot-contact">
       <p><a href="mailto:{{email}}">{{email}}</a></p>
-      <p>Omaha, Nebraska</p>
-      <p>A FamilyCoachMD program</p>
+      <p>{{site.copy.footer.city}}</p>
+      <p>{{site.copy.footer.programLine}}</p>
       <!--social-links-->
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <p>© {{year}} Entrepreneurs at Play · FamilyCoachMD · “${esc(site.tagline)}”</p>
-    <p>Site by <a href="https://www.haderach.com.br" rel="noopener">Haderach Solutions</a></p>
+    <p>© {{year}} {{brand_name}} · FamilyCoachMD · “${esc(site.tagline)}”</p>
+    <p>{{site.copy.footer.credit}} <a href="{{site.copy.footer.creditUrl}}" rel="noopener">{{site.copy.footer.creditName}}</a></p>
   </div>
 </footer>`;
 }
@@ -291,7 +306,7 @@ function siteFoot(key) {
 function stickyCta(key) {
   const { cta } = PAGES[key];
   return `<div class="sticky-cta" aria-hidden="true">
-  <a class="btn btn-primary" href="#visit" data-program-cta="${cta.program}" tabindex="-1"><span>${cta.label}</span><i class="btn-dot"></i></a>
+  <a class="btn btn-primary" href="#visit" data-program-cta="${cta.program}" tabindex="-1"><span>${esc(cta.label)}</span><i class="btn-dot"></i></a>
 </div>`;
 }
 
@@ -313,17 +328,18 @@ const DOORS = {
 
 function door(k, { compact = false, label = '' } = {}) {
   const p = PAGES[k];
-  const d = { ...DOORS[k], ...home.doors[k] };
+  const d = home.doors[k];
+  const { art, stamp } = DOORS[k];
   const kicker = label || p.kicker;
-  return `<a class="door door-${k}${compact ? ' door--compact' : ''}" href="${p.path}" data-door="${k}"${toneAttr(k)} style="--door: ${p.tint}" aria-label="${esc(`${p.name}: ${d.line} ${d.stamp ? 'Enrollment at capacity.' : `${d.status}.`}`)}">
-          <span class="door-inside" aria-hidden="true"><strong>${p.name}</strong></span>
+  return `<a class="door door-${k}${compact ? ' door--compact' : ''}" href="${p.path}" data-door="${k}"${toneAttr(k)} style="--door: ${p.tint}" aria-label="${esc(`${p.name}: ${d.line} ${d.status}.`)}">
+          <span class="door-inside" aria-hidden="true"><strong>${esc(p.name)}</strong></span>
           <span class="door-leaf">
-            <span class="door-top"><span class="door-num">${p.num}</span><span class="door-status${d.stamp ? ' door-stamp' : ''}">${d.status}</span></span>
-            <span class="door-kicker">${kicker}</span>
-            <strong class="door-name">${p.name}</strong>
-            <span class="door-line">${d.line}</span>
-            ${d.art}
-            <span class="door-go">Open ${use('d-chev')}</span>
+            <span class="door-top"><span class="door-num">${p.num}</span><span class="door-status${stamp ? ' door-stamp' : ''}">${esc(d.status)}</span></span>
+            <span class="door-kicker">${esc(kicker)}</span>
+            <strong class="door-name">${esc(p.name)}</strong>
+            <span class="door-line">${esc(d.line)}</span>
+            ${doorArt(d.art, art)}
+            <span class="door-go">{{site.navigation.doorOpen}} ${use('d-chev')}</span>
           </span>
         </a>`;
 }
@@ -333,8 +349,8 @@ function doors() {
 <section class="doors" id="programs" aria-labelledby="doors-title">
   <div class="wrap">
     <div class="doors-head">
-      <h2 class="doors-title" id="doors-title">Three ways to join. <em>One journey.</em></h2>
-      <p class="doors-note" aria-hidden="true">Choose your adventure <svg viewBox="0 0 96 48"><use href="#d-arrow"/></svg></p>
+      <h2 class="doors-title" id="doors-title">{{rich:home.copy.programs.title}}</h2>
+      <p class="doors-note" aria-hidden="true">{{home.copy.programs.note}} <svg viewBox="0 0 96 48"><use href="#d-arrow"/></svg></p>
     </div>
     <ol class="doors-row">
       ${PROGRAM_KEYS.map((k) => `<li>\n        ${door(k)}\n      </li>`).join('\n      ')}
@@ -346,10 +362,8 @@ function doors() {
 // The funnel at the end of each page: enrichment leads to summer, summer
 // leads to school.
 const NEXT = {
-  enrichment: { title: 'Where enrichment <em>leads.</em>', doors: [['summer', 'Next'], ['microschool', 'Then']] },
-  summer: { title: 'Before and after <em>summer.</em>', doors: [['enrichment', 'Start with'], ['microschool', 'Next']] },
-  microschool: { title: 'The microschool is full this spring. <em>Start with enrichment.</em>', doors: [['enrichment', 'Start here'], ['summer', 'Or try']] },
-  about: { title: 'Three ways to join. <em>One journey.</em>', doors: [['enrichment'], ['summer'], ['microschool']] },
+  enrichment: { doors: [['summer', enrichment.copy.nextStep.summer], ['microschool', enrichment.copy.nextStep.microschool]] },
+  about: { doors: [['enrichment'], ['summer'], ['microschool']] },
 };
 
 function nextStep(key) {
@@ -358,7 +372,7 @@ function nextStep(key) {
   return `<!-- Next step: the other programs as small doors -->
 <section class="next-step" aria-labelledby="next-title">
   <div class="wrap">
-    <h2 class="next-title" id="next-title">${n.title}</h2>
+    <h2 class="next-title" id="next-title">${rich(content[key].copy.nextStep.title)}</h2>
     <ul class="next-row next-${n.doors.length}">
       ${n.doors.map(([k, label]) => `<li>\n        ${door(k, { compact: true, label })}\n      </li>`).join('\n      ')}
     </ul>
@@ -373,7 +387,7 @@ const short = (weekday) => weekday.slice(0, 3);
 function dayStrip() {
   return `<ol class="day-strip" aria-label="Enrichment by day">
         ${openDays().map((d) => `<li><a href="#${d.anchor}" data-day-pill><b>${short(d.weekday)}</b><span>${esc(d.strip || d.name)}${d.soon ? '<small>Coming soon</small>' : ''}</span></a></li>`).join('\n        ')}
-        <li class="strip-signup"><a href="#visit" data-program-cta="golf"><b aria-hidden="true">${use('d-chev').replace('<svg', '<svg class="strip-go"')}</b><span>Request a golf spot</span></a></li>
+        <li class="strip-signup"><a href="#visit" data-program-cta="golf"><b aria-hidden="true">${use('d-chev').replace('<svg', '<svg class="strip-go"')}</b><span>{{enrichment.copy.golf.stripButton}}</span></a></li>
       </ol>`;
 }
 
@@ -383,7 +397,7 @@ function dayCards() {
       ${cards.map((d) => `<article class="day-card" id="${d.anchor}" style="--tint:${d.tint}; --tab:${d.tab}">
         <p class="cal-tab"><span>${d.weekday}</span></p>
         <svg class="day-card-icon" aria-hidden="true"><use href="#${d.icon}"/></svg>
-        <h3>${esc(d.title || d.name)}</h3>${d.soon ? '<span class="soon-tag">Coming soon</span>' : ''}
+        <h3>${esc(d.title || d.name)}</h3>${d.soon ? '<span class="soon-tag">Coming soon</span>' : '<span class="soon-tag">' + esc(d.hours) + '</span>'}
         <p>${esc(d.blurb)}</p>
         <a class="link link-go" href="#visit" data-program-cta="${d.key}">${esc(d.ask)}<svg aria-hidden="true"><use href="#d-chev"/></svg></a>
       </article>`).join('\n      ')}
@@ -412,10 +426,10 @@ function summerFavorites() {
   <div class="wrap">
     <div class="favorites-card">
       <div class="favorites-copy">
-        <h2 class="h2" id="favorites-title">Summer <em>activities</em></h2>
+        <h2 class="h2" id="favorites-title">{{rich:summer.copy.activities.title}}</h2>
       </div>
       <ul class="favorites-list">
-        ${summer.activities.map((a, i) => `<li><div><svg aria-hidden="true"><use href="#${SUMMER_ICONS[i]}"/></svg><span>${esc(a.name)}</span><small>${esc(a.text)}</small></div></li>`).join('\n        ')}
+        ${summer.activities.map((a, i) => `<li><div><svg aria-hidden="true"><use href="#${esc(a.icon || SUMMER_ICONS[i] || 'd-sun')}"/></svg><span>${esc(a.name)}</span><small>${esc(a.text)}</small></div></li>`).join('\n        ')}
       </ul>
     </div>
   </div>
@@ -428,10 +442,10 @@ function nameStrip() {
   return `<!-- What's in a name: the short version (full one on /about/) -->
 <section class="name-strip" aria-labelledby="name-strip-title">
   <div class="wrap">
-    <a class="door door-about name-strip-door" href="/about/" style="--door: var(--paper-2)" aria-label="Who we are — learn about Entrepreneurs at Play">
-      <span class="door-inside" aria-hidden="true"><strong>Who we are</strong></span>
+    <a class="door door-about name-strip-door" href="/about/" style="--door: var(--paper-2)" aria-label="{{site.navigation.about}} — {{brand_name}}">
+      <span class="door-inside" aria-hidden="true"><strong>{{site.navigation.about}}</strong></span>
       <span class="door-leaf name-strip-card">
-      <span class="eyebrow" id="name-strip-title">What’s in a name?</span>
+      <span class="eyebrow" id="name-strip-title">{{home.copy.programs.storyTitle}}</span>
       <span class="name-strip-eq">
         <span class="ns-term">Entrepreneurs</span>
         <span class="ns-op" aria-hidden="true">+</span><span class="sr-only">plus</span>
@@ -440,12 +454,12 @@ function nameStrip() {
         <span class="ns-result">${esc(home.nameStrip.result)}</span>
       </span>
       <span class="name-strip-detail">
-          <span class="door-kicker">Our story</span>
-          <strong class="door-name">Who we are</strong>
-          <span class="door-line">Meet the people and ideas behind Entrepreneurs at Play.</span>
+          <span class="door-kicker">{{home.copy.programs.storyKicker}}</span>
+          <strong class="door-name">{{site.navigation.about}}</strong>
+          <span class="door-line">{{home.copy.programs.storyLine}}</span>
       </span>
-      <svg class="door-art art-leaves" viewBox="0 0 160 84" aria-hidden="true"><path class="art-stem" d="M34 82 C 66 82, 92 68, 104 42"/><path class="art-leaf-big" d="M104 42 C 98 18, 120 3, 152 2 C 152 30, 136 46, 104 42 z"/><path class="art-vein" d="M106 40 C 118 28, 132 16, 146 8"/><path class="art-leaf-small" d="M86 64 C 70 52, 70 34, 78 24 C 92 34, 94 52, 86 64 z"/></svg>
-      <span class="door-go">Open ${use('d-chev')}</span>
+      ${doorArt(home.nameStrip.art, `<svg class="door-art art-leaves" viewBox="0 0 160 84" aria-hidden="true"><path class="art-stem" d="M34 82 C 66 82, 92 68, 104 42"/><path class="art-leaf-big" d="M104 42 C 98 18, 120 3, 152 2 C 152 30, 136 46, 104 42 z"/><path class="art-vein" d="M106 40 C 118 28, 132 16, 146 8"/><path class="art-leaf-small" d="M86 64 C 70 52, 70 34, 78 24 C 92 34, 94 52, 86 64 z"/></svg>`)}
+      <span class="door-go">{{site.navigation.doorOpen}} ${use('d-chev')}</span>
       </span>
     </a>
   </div>
@@ -458,8 +472,8 @@ function faqEnrichment() {
   return `<!-- Enrichment questions -->
 <section class="faq faq-simple" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <p class="eyebrow">Quick answers</p>
-    <h2 class="h2" id="faq-title" data-split>Questions parents <em>ask</em></h2>
+    <p class="eyebrow">{{enrichment.copy.faq.eyebrow}}</p>
+    <h2 class="h2" id="faq-title" data-split>{{rich:enrichment.copy.faq.title}}</h2>
     <div class="faq-list">
       ${enrichment.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${rich(f.a)}</p></div></details>`).join('\n      ')}
     </div>
@@ -471,57 +485,48 @@ function faqEnrichment() {
 
 const VISIT = {
   home: {
-    title: 'Find your <em>next step.</em>',
-    intro: 'Request a golf spot, ask about another afternoon, get summer updates or join the Fall 2027 microschool waitlist. We’ll reply by email with availability and next steps.',
     show: ['enrichment', 'summer', 'microschool', 'other'], def: '',
   },
   enrichment: {
-    title: 'Request a spot <em>after school.</em>',
-    intro: 'Request a golf spot or ask about another afternoon. We’ll reply by email with availability and next steps.',
     show: ['enrichment'], def: 'golf',
   },
   summer: {
-    title: 'Be first to hear about <em>summer.</em>',
-    intro: 'Leave your email and we’ll share dates, ages and fees as soon as they’re set.',
     show: ['summer'], def: 'summer',
   },
   microschool: {
-    title: 'Join the <em>Fall 2027</em> waitlist.',
-    intro: 'The spring beta is at capacity. Request a place for Fall 2027 and we’ll reply by email with next steps.',
     show: ['microschool'], def: 'microschool',
   },
   about: {
-    title: 'Talk with <em>us.</em>',
-    intro: 'Ask a question, or tell us how you’d like to partner with EP. We’ll reply by email.',
     show: ['other'], def: 'general',
   },
 };
 
 const pick = (value, icon, title, small) => `<label class="pick"><input type="radio" name="program-pick" value="${value}"><span class="pick-face">${use(icon)}<span><b>${esc(title)}</b><small>${esc(small)}</small></span></span></label>`;
 
+const choices = site.copy.formChoices;
 const PICK_GROUPS = {
   enrichment: () => `<div class="pick-group pick-enrichment" role="group" aria-labelledby="pick-enr">
-            <p class="pick-label" id="pick-enr">Enrichment</p>
+            <p class="pick-label" id="pick-enr">{{site.navigation.enrichment}}</p>
             <div class="pick-row">
               ${openDays().map((d) => pick(d.key, d.icon, d.chip || d.name, d.chipNote || `${d.weekday}${d.soon ? ' · coming soon' : ''}`)).join('\n              ')}
             </div>
           </div>`,
   summer: () => `<div class="pick-group" role="group" aria-labelledby="pick-sum">
-            <p class="pick-label" id="pick-sum">Summer</p>
-            ${pick('summer', 'd-sun', 'Summer camp', 'Updates')}
+            <p class="pick-label" id="pick-sum">{{site.navigation.summer}}</p>
+            ${pick('summer', 'd-sun', choices.summer, choices.summerNote)}
           </div>`,
   microschool: () => `<div class="pick-group" role="group" aria-labelledby="pick-mic">
-            <p class="pick-label" id="pick-mic">Microschool</p>
+            <p class="pick-label" id="pick-mic">{{site.navigation.microschool}}</p>
             <div class="pick-row pick-row-2">
-              ${pick('microschool', 'i-sprout', 'Fall 2027 waitlist', 'The Hatch & The Studio')}
-              ${pick('hatch', 'i-sprout', 'The Hatch · updates', 'Ages 2–6 · coming soon')}
+              ${pick('microschool', 'i-sprout', choices.microschool, choices.microschoolNote)}
+              ${pick('hatch', 'i-sprout', choices.hatch, `${choices.hatchNote}${microschool.hatch.comingSoon ? ' · coming soon' : ''}`)}
             </div>
           </div>`,
   other: () => `<div class="pick-group pick-other" role="group" aria-labelledby="pick-oth">
-            <p class="pick-label" id="pick-oth">Talk with us</p>
+            <p class="pick-label" id="pick-oth">{{site.copy.formChoices.generalHeading}}</p>
             <div class="pick-row pick-row-2">
-              ${pick('general', 'd-mail', 'General question', 'About EP')}
-              ${pick('partner', 'p-hands', 'Partner with EP', 'Businesses and institutions')}
+              ${pick('general', 'd-mail', choices.general, choices.generalNote)}
+              ${pick('partner', 'p-hands', choices.partner, choices.partnerNote)}
             </div>
           </div>`,
 };
@@ -529,22 +534,24 @@ const GROUP_ORDER = ['enrichment', 'summer', 'microschool', 'other'];
 
 function contact(key) {
   const v = VISIT[key];
+  const copy = content[key].contact;
+  const form = site.copy.form;
   const shown = GROUP_ORDER.filter((g) => v.show.includes(g)).map((g) => PICK_GROUPS[g]()).join('\n          ');
   const rest = GROUP_ORDER.filter((g) => !v.show.includes(g)).map((g) => PICK_GROUPS[g]()).join('\n            ');
   const options = [
-    ['', 'Select a program'],
+    ['', form.selectProgram],
     ...openDays().map((d) => [d.key, d.key === 'golf' ? d.name : `${d.weekday} ${d.name}${d.soon ? ' · coming soon' : ''}`]),
-    ['summer', 'Summer camp updates'], ['microschool', 'Fall 2027 microschool waitlist'], ['hatch', 'The Hatch · updates'],
-    ['general', 'General question'], ['partner', 'Partner with EP'],
+    ['summer', choices.summerEmail], ['microschool', choices.microschoolEmail], ['hatch', choices.hatch],
+    ['general', choices.general], ['partner', choices.partner],
   ];
   return `<!-- Contact: every page ends here -->
 <section class="visit has-grid-dark" id="visit" aria-labelledby="visit-title"${key === 'home' ? '' : ' data-sprout'}>
   <div class="wrap visit-grid">
     <div class="visit-copy">
-      <h2 class="h2" id="visit-title">${v.title}</h2>
-      <p class="request-intro">${v.intro} Prepare your request here, then send it from your email app.</p>
+      <h2 class="h2" id="visit-title">${rich(copy.title)}</h2>
+      <p class="request-intro">${esc(copy.intro)} {{site.copy.form.prepare}}</p>
       <svg class="visit-arrow" viewBox="0 0 160 90" aria-hidden="true"><path class="va-line" d="M8 14 C 40 70, 100 82, 146 52" fill="none"/><path class="va-head" d="M126 44 L 148 51 L 134 70" fill="none"/></svg>
-      <p class="visit-mail">Email us directly: <a class="visit-email" href="mailto:{{email}}">{{email}}</a> <button class="copy" type="button" data-copy="{{email}}">Copy</button> <span class="copy-status" role="status"></span></p>
+      <p class="visit-mail">{{site.copy.form.emailNote}} <a class="visit-email" href="mailto:{{email}}">{{email}}</a> <button class="copy" type="button" data-copy="{{email}}">{{site.copy.form.copyAddress}}</button> <span class="copy-status" role="status"></span></p>
       <!--social-links-->
     </div>
     <form class="visit-form" id="visit-form" data-default-program="${v.def}" hidden>
@@ -552,34 +559,34 @@ function contact(key) {
            The hidden select below stays the source of truth for the form logic
            and the email; ui.js keeps the two in sync. -->
       <fieldset class="program-pick">
-        <legend>${key === 'about' ? 'What is it about?' : 'Program'}</legend>
+        <legend>${esc(key === 'about' ? form.topic : form.program)}</legend>
         <select id="f-program" name="program" hidden tabindex="-1" aria-hidden="true">
           ${options.map(([value, label]) => `<option value="${value}">${esc(label)}</option>`).join('\n          ')}
         </select>
         ${shown}${rest ? `
         <details class="pick-more">
-          <summary>${key === 'about' ? 'Asking about a program?' : 'Looking for another program?'}</summary>
+          <summary>${esc(key === 'about' ? form.moreTopics : form.morePrograms)}</summary>
           <div class="pick-more-body">
             ${rest}
           </div>
         </details>` : ''}
       </fieldset>
       <div class="field-row">
-        <div class="field"><label for="f-name">${key === 'about' ? 'Your name' : 'Parent or guardian name'}</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-name">${esc(key === 'about' ? form.yourName : form.parentName)}</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">{{site.copy.form.email}}</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field field-age"><label for="f-age">Child’s age</label>
-        <select id="f-age" name="age" required aria-describedby="f-age-note f-path"><option value="">Select</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option value="other">Other age</option></select>
+      <div class="field field-age"><label for="f-age">{{site.copy.form.childAge}}</label>
+        <select id="f-age" name="age" required aria-describedby="f-age-note f-path"><option value="">{{site.copy.form.selectAge}}</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option value="other">{{site.copy.form.otherAge}}</option></select>
       </div>
       <p class="form-path" id="f-age-note" hidden></p>
       <p class="form-path" id="f-path" aria-live="polite" hidden></p>
-      <div class="field"><label for="f-msg">Message <span>(optional)</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <div class="field"><label for="f-msg">{{site.copy.form.message}} <span>{{site.copy.form.optional}}</span></label><textarea id="f-msg" name="message" rows="3"></textarea></div>
       <div class="form-send">
-        <p class="form-summary" aria-live="polite">Pick a program above.</p>
-        <button class="btn btn-primary btn-submit" type="submit"><span>Prepare my email</span><i class="btn-dot"></i></button>
+        <p class="form-summary" aria-live="polite">{{site.copy.form.programHint}}</p>
+        <button class="btn btn-primary btn-submit" type="submit"><span>{{site.copy.form.submit}}</span><i class="btn-dot"></i></button>
       </div>
-      <p class="form-note">This opens your email app with the request filled in. Press Send there to contact us. We’ll reply by email.</p>
-      <button type="button" class="link copy-request">Copy request for webmail</button>
+      <p class="form-note">{{site.copy.form.emailHelp}}</p>
+      <button type="button" class="link copy-request">{{site.copy.form.copyRequest}}</button>
       <textarea class="request-fallback" aria-label="Request to copy" readonly hidden></textarea>
       <p class="form-status" role="status"></p>
     </form>
@@ -591,10 +598,12 @@ function contact(key) {
 
 function founder(key) {
   if (key === 'about') return `<section class="founder" id="founder"><div class="wrap">
-    <p class="eyebrow">Meet the founder</p><h2 class="h2">Dr. Larisa Che, <em>MD</em></h2>
-    <p class="sub">Founder, Entrepreneurs at Play · Founder &amp; CEO, FamilyCoachMD · Mom</p>
-    <a class="link" href="/#founder">Read her story</a>
+    <p class="eyebrow">{{about.founder.eyebrow}}</p><h2 class="h2">{{rich:about.founder.heading}}</h2>
+    <p class="sub">{{about.founder.aboutLine}}</p>
+    <a class="link" href="/#founder">{{about.founder.storyLink}}</a>
   </div></section>`;
+  const portrait = photoName(about.founder.photo);
+  photoSize(portrait);
   return `<!-- 12 · Founder -->
 <section class="founder" id="founder" aria-labelledby="founder-title" data-sprout>
   <div class="wrap founder-grid">
@@ -603,26 +612,19 @@ function founder(key) {
         <defs>
           <clipPath id="leaf-clip"><path d="M200 12 C 330 40, 392 170, 380 300 C 368 430, 280 508, 200 508 C 120 508, 32 430, 20 300 C 8 170, 70 40, 200 12 z"/></clipPath>
         </defs>
-        <image href="/img/founder-lg.webp" x="0" y="0" width="400" height="533" clip-path="url(#leaf-clip)" preserveAspectRatio="xMidYMin slice"/>
+        <image href="/img/${portrait}-lg.webp" x="0" y="0" width="400" height="533" clip-path="url(#leaf-clip)" preserveAspectRatio="xMidYMin slice"/>
         <path class="founder-outline" d="M200 12 C 330 40, 392 170, 380 300 C 368 430, 280 508, 200 508 C 120 508, 32 430, 20 300 C 8 170, 70 40, 200 12 z" fill="none"/>
       </svg>
-      <span class="sr-only">Portrait of Dr. Larisa Che, MD, founder of Entrepreneurs at Play</span>
+      <span class="sr-only">${esc(about.founder.photoAlt || 'Portrait of Dr. Larisa Che, MD, founder of Entrepreneurs at Play')}</span>
     </div>
     <div class="founder-copy">
-      <p class="eyebrow">Meet the founder</p>
-      <h2 class="h2" id="founder-title" data-split>Dr. Larisa Che, <em>MD</em></h2>
-      <ul class="cred">
-        <li>Board-certified child &amp; adolescent psychiatrist</li>
-        <li>Founder, Entrepreneurs at Play</li>
-        <li>Founder &amp; CEO, FamilyCoachMD</li>
-        <li>Creighton fellowship-trained</li>
-        <li>Certified Positive Discipline parent educator</li>
-        <li>Mom</li>
-      </ul>
+      <p class="eyebrow">{{about.founder.eyebrow}}</p>
+      <h2 class="h2" id="founder-title" data-split>{{rich:about.founder.heading}}</h2>
+      <ul class="cred">${about.founder.credentials.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
       <blockquote class="quote" data-lines>“${esc(about.founder.quote)}”</blockquote>
       <p>${esc(about.founder.bio)}</p>
-      <p class="signature">— Dr. Larisa Che</p>${key === 'home' ? `
-      <p class="founder-more"><a class="link link-go" href="/about/">More about EP<svg aria-hidden="true"><use href="#d-chev"/></svg></a></p>` : ''}
+      <p class="signature">{{about.founder.signature}}</p>${key === 'home' ? `
+      <p class="founder-more"><a class="link link-go" href="/about/">{{about.founder.moreLink}}<svg aria-hidden="true"><use href="#d-chev"/></svg></a></p>` : ''}
       <!--social-links-->
     </div>
   </div>
@@ -633,8 +635,8 @@ function manifesto() {
   return `<!-- 03 · Manifesto -->
 <section class="manifesto" id="why" data-sprout>
   <div class="wrap">
-    <p class="eyebrow">Why Entrepreneurs at Play</p>
-    <h2 class="manifesto-text" data-scrub-words>Every child carries an <em>entrepreneurial spirit</em>. We give it room to play.</h2>
+    <p class="eyebrow">{{home.copy.manifesto.eyebrow}}</p>
+    <h2 class="manifesto-text" data-scrub-words>{{rich:home.copy.manifesto.text}}</h2>
 
   </div>
 </section>`;
@@ -644,7 +646,7 @@ function manifesto() {
 
 // Monday is microschool only, golf has its start date, the rest are not confirmed.
 const hwTime = (d) => {
-  if (!d.open) return '<span class="hw-time">Microschool only</span>';
+  if (!d.open) return '<span class="hw-time">{{home.copy.weekAndDates.closed}}</span>';
   if (d.soon) return '<span class="hw-time hw-soon">Coming soon</span>';
   return `<span class="hw-time">${esc(d.startsLine || d.hours || '')}</span>`;
 };
@@ -653,8 +655,8 @@ function homeWeek() {
   return `<!-- A week at EP: every afternoon, from SCHEDULE in site-config.js -->
 <section class="home-week" id="week" aria-labelledby="home-week-title">
   <div class="wrap">
-    <p class="eyebrow">A week at EP</p>
-    <h2 class="h2" id="home-week-title" data-split>Something new <em>every afternoon.</em></h2>
+    <p class="eyebrow">{{home.copy.weekAndDates.weekEyebrow}}</p>
+    <h2 class="h2" id="home-week-title" data-split>{{rich:home.copy.weekAndDates.weekTitle}}</h2>
     <p class="sub">${esc(home.week.subtitle)}</p>
     <ol class="hw-list">
       ${week().map((d) => {
@@ -664,7 +666,7 @@ function homeWeek() {
           : `<li class="hw-day" data-reveal><div>${inner}</div></li>`;
       }).join('\n      ')}
     </ol>
-    <a class="link link-go" href="/enrichment/">See all afternoons<svg aria-hidden="true"><use href="#d-chev"/></svg></a>
+    <a class="link link-go" href="/enrichment/">{{home.copy.weekAndDates.weekLink}}<svg aria-hidden="true"><use href="#d-chev"/></svg></a>
   </div>
 </section>`;
 }
@@ -673,8 +675,8 @@ function dates() {
   return `<!-- Dates to remember -->
 <section class="dates" aria-labelledby="dates-title">
   <div class="wrap">
-    <p class="eyebrow">Mark your calendar</p>
-    <h2 class="h2" id="dates-title" data-split>Dates to <em>remember.</em></h2>
+    <p class="eyebrow">{{home.copy.weekAndDates.dateEyebrow}}</p>
+    <h2 class="h2" id="dates-title" data-split>{{rich:home.copy.weekAndDates.dateTitle}}</h2>
     <ol class="date-list">
       ${home.dates.map((d) => `<li data-reveal><a href="${esc(safeUrl(d.link) || '/')}"><span class="date-chip"><b>${esc(d.date)}</b><small>${esc(d.year)}</small></span><span class="date-copy"><strong>${esc(d.title)}</strong><span>${esc(d.text)}</span></span><svg class="date-go" aria-hidden="true"><use href="#d-chev"/></svg></a></li>`).join('\n      ')}
     </ol>
@@ -723,22 +725,28 @@ function sampleDaySteps() {
 
 // One icon per subject; the seventh also shows a photo on its back (code).
 const SUBJECT_ICONS = ['i-builder', 'i-thinker', 'd-sparkle', 'd-plane', 'd-leaf', 'p-chart', 'i-explorer', 'i-artist', 'i-talker', 'p-adults', 'd-sun'];
-const SUBJECT_PHOTO = { 6: { name: 'cuisine' } };
+
+
+function experiences() {
+  return microschool.experiences.map((item) =>
+    `<li class="tile"><img data-photo="${photoName(item.photo)}" sizes="(max-width: 767px) 50vw, 300px" alt="${esc(item.photoAlt)}" loading="lazy"><span class="pill">${esc(item.title)}</span><p>${esc(item.text)}</p></li>`
+  ).join('\n      ');
+}
 
 function subjects() {
   return microschool.subjects.map((s, i) => {
     const n = i + 1;
-    const photo = SUBJECT_PHOTO[i];
+    const photo = photoName(s.photo);
     const back = photo
       ? `<div class="packet-back packet-back-photo" id="pk-${n}" aria-hidden="true" inert>
-            <img data-photo="${photo.name}" sizes="(max-width: 767px) 50vw, 300px" alt="" loading="lazy">
+            <img data-photo="${photo}" sizes="(max-width: 767px) 50vw, 300px" alt="${esc(s.photoAlt || s.name)}" loading="lazy">
             <strong>${esc(s.area)}</strong>
             <span>${esc(s.details)}</span>
           </div>`
       : `<div class="packet-back" id="pk-${n}" aria-hidden="true" inert><strong>${esc(s.area)}</strong><span>${esc(s.details)}</span></div>`;
     return `<li class="packet">
         <div class="packet-card">
-          <div class="packet-front"><span class="packet-n" aria-hidden="true">${pad2(n)}</span><svg aria-hidden="true"><use href="#${SUBJECT_ICONS[i]}"/></svg><strong>${esc(s.name)}</strong><small>${esc(s.short)}</small></div>
+          <div class="packet-front"><span class="packet-n" aria-hidden="true">${pad2(n)}</span><svg aria-hidden="true"><use href="#${esc(s.icon || SUBJECT_ICONS[i] || 'd-sparkle')}"/></svg><strong>${esc(s.name)}</strong><small>${esc(s.short)}</small></div>
           ${back}
         </div>
         <button class="packet-toggle" type="button" aria-expanded="false" aria-controls="pk-${n}"><span class="sr-only">${esc(s.name)}: show details</span></button>
@@ -777,7 +785,7 @@ function nineThings() {
     const name = photoName(c.photo);
     const [icon, tint] = NINE_ART[i];
     const front = name
-      ? `<figure class="card-front"><img data-photo="${name}" sizes="(max-width: 767px) 78vw, 380px" alt="${esc(c.photoAlt || '')}" loading="lazy"></figure>`
+      ? `<figure class="card-front"><img data-photo="${name}" sizes="(max-width: 767px) 78vw, 380px" alt="${esc(c.photoAlt || c.title)}" loading="lazy"></figure>`
       : `<div class="card-front card-art" style="--art: var(--tint-${tint})" aria-hidden="true"><svg><use href="#${icon}"/></svg><span class="doodle-note">${esc(c.frontNote || '')}</span></div>`;
     const back = c.story
       ? `
@@ -804,7 +812,7 @@ const PARTIALS = {
   'golf-chips': golfChips, 'golf-sessions': golfSessions,
   'path-words': pathWords, 'hatch-stamp': hatchStamp, 'hatch-soon-note': hatchSoonNote,
   'day-summary': () => microschool.sampleDay.map(s => `<li><strong>${esc(s.time)}</strong> ${esc(s.title)}</li>`).join(''),
-  'sample-day-steps': sampleDaySteps, subjects,
+  'sample-day-steps': sampleDaySteps, experiences, subjects,
   beliefs, 'create-packets': createPackets, 'rot-words': rotWords, 'rot-sr': rotSr, 'nine-things': nineThings,
 };
 

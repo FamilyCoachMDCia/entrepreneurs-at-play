@@ -12,29 +12,28 @@ Larisa -> editor (this app) -> commit to content/*.json and content/photos/ on m
 There is no draft: every **Save** publishes. Roll back from the Vercel dashboard
 (Deployments, "Instant Rollback") or by reverting the commit.
 
-## What she can edit, and what stays in code
+## What she can edit
 
 | Editor section | File | Fields |
 |---|---|---|
-| Whole site | `content/site.json` | tagline, announcement bar (3 lines), header button label per page, footer line, Instagram / Facebook / Substack links |
+| Whole site | `content/site.json` | site identity and artwork, announcement text and links, navigation, button labels and program destinations, footer, contact address and form labels, social links and missing-page copy |
 | Colors | `content/theme.json` | door color of Enrichment, Summer, Microschool (6 swatches), page background (White, Cream, Linen, Milk) |
-| Home page | `content/home.json` | opening paragraph, the three doors (small word, line, badge), "What's in a name" result, week subtitle, dates to remember |
-| Enrichment | `content/enrichment.json` | opening paragraph, golf block (title, chips, sessions, button, photo), each afternoon (name, description, hours, "Coming soon"), questions parents ask |
-| Summer | `content/summer.json` | camp hours, text, the four activities |
-| Microschool | `content/microschool.json` | top text, The Hatch and The Studio (text, three words, "Coming soon", photo), mornings and afternoons (text, photo), the sample day, the eleven subjects |
-| Who we are | `content/about.json` | opening paragraph, the 12 beliefs, CREATE words, the nine things (text, photo, back story), founder quote and bio |
+| Home page | `content/home.json` | opening paragraph and artwork, four door illustrations, manifesto, weekly headings and date cards |
+| Enrichment | `content/enrichment.json` | golf photo and details, weekdays, program names, hours and statuses, and the FAQ |
+| Summer | `content/summer.json` | main photo, camp hours, introduction and four activities with illustrations |
+| Microschool | `content/microschool.json` | pathways and age split, comparison photos, experiences gallery, sample day, learner profiles and subjects |
+| Who we are | `content/about.json` | name, beliefs, CREATE, nine cards, founder portrait and bio, FamilyCoachMD and partners |
 
-Code only (the web developer): sections, layout, animations, the contact form, SEO
-tags, the weekday of each afternoon, icons and drawings, the home page 3D toys,
-the domain. Texts have character limits so a long sentence cannot break a layout.
+Each page also has its own search title, description, contact copy and section
+headings. The source code defines layout, navigation anchors, animation behavior
+and form mechanics. Text fields have character limits for the page layout.
 Lists with a fixed count (nine things, eleven subjects, CREATE, four activities)
 cannot be added to or shortened: the editor refuses to save.
 
-Photos: each photo slot offers "a photo from the library" (the photos already on the
-site) or "Upload a new photo" (saved in `content/photos/`, turned into WebP at build
-time by `tools/build-photos.mjs`, metadata removed). Every photo needs a description
-(alt text). The repository is **public**: nothing with phone numbers, addresses or
-students' names or faces without consent.
+Photo slots preview the current photo and offer the library or a new upload.
+The build exports photos from `content/photos/` to responsive WebP and artwork
+from `content/artwork/` to PNG with transparency. Add a description when replacing
+a photo. The repository is **public**. Obtain consent before uploading photos of children.
 
 ## Run it locally
 
@@ -66,7 +65,7 @@ Cloud is the plan: she signs in with her own email and does not need a GitHub ac
 
 ## Deploy (second Vercel project)
 
-Not done yet, needs a person (see "Still to do").
+Production editor: https://entrepreneurs-at-play-editor.vercel.app/keystatic
 
 1. Vercel (team FamilyCoachMD): New Project, import `FamilyCoachMDCia/entrepreneurs-at-play`.
 2. **Root Directory:** `editor`. Framework: Astro (detected; `editor/vercel.json` also says so).
@@ -106,8 +105,4 @@ Keystatic writes only the fields it knows, so never keep extra keys in a content
 Photo fields store `{ "discriminant": "library" | "upload" | "none", "value": ... }`.
 `photo-library.ts` lists the library photos by name (the files in `../public/img`).
 
-## Still to do (needs a human)
-
-- Keystatic Cloud account and project with Dr. Che, then the Vercel project for `editor/`.
-- Rehearsal: edit a sentence and a photo, check the commit, the deploy and the phone view, undo.
-- Put the editor address in `GUIDE.md` (the one-page guide for her, in plain English) and send it to her.
+See [GUIDE.md](GUIDE.md) for the editing walkthrough.

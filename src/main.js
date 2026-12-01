@@ -60,7 +60,7 @@ arrive.then(() => {
   ctx.lenis?.start();
   html.classList.add('is-loaded');
   heroIntro();
-  if (document.getElementById('hero-stage')) loadToys();
+  if (document.querySelector('#hero-stage:not([data-custom-art])')) loadToys();
   built.then(() => {
     restoreScroll(ctx);
     // Arriving with a #hash (e.g. a shared link to #visit) lands there.

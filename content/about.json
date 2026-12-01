@@ -170,6 +170,122 @@
   ],
   "founder": {
     "quote": "Childhood is not merely a holding space for adulthood. The time is now; the time is here; Entrepreneurs are at play.",
-    "bio": "My background informs my passion for raising resilient and capable kids who learn to harness the power of failure and success alike. Emotional health, calm guidance and character are built into every day, alongside academics."
+    "bio": "My background informs my passion for raising resilient and capable kids who learn to harness the power of failure and success alike. Emotional health, calm guidance and character are built into every day, alongside academics.",
+    "photo": {
+      "discriminant": "library",
+      "value": "founder"
+    },
+    "photoAlt": "Portrait of Dr. Larisa Che, MD, founder of Entrepreneurs at Play",
+    "name": "Dr. Larisa Che, MD",
+    "heading": "Dr. Larisa Che, *MD*",
+    "eyebrow": "Meet the founder",
+    "aboutLine": "Founder, Entrepreneurs at Play · Founder & CEO, FamilyCoachMD · Mom",
+    "storyLink": "Read her story",
+    "moreLink": "More about EP",
+    "signature": "— Dr. Larisa Che",
+    "credentials": [
+      "Board-certified child & adolescent psychiatrist",
+      "Founder, Entrepreneurs at Play",
+      "Founder & CEO, FamilyCoachMD",
+      "Creighton fellowship-trained",
+      "Certified Positive Discipline parent educator",
+      "Mom"
+    ]
+  },
+  "copy": {
+    "opening": {
+      "kicker": "We are",
+      "founder": "Meet the founder",
+      "partners": "Partner with us"
+    },
+    "name": {
+      "title": "What’s in a *name?*",
+      "intro": "Why are we called Entrepreneurs at Play? Because entrepreneurs are versatile, never one-dimensional. And play is a child’s work.",
+      "entrepreneurDefinition": "bold risk-takers who learn by doing",
+      "entrepreneurFirst": "Builders, creators and connectors",
+      "entrepreneurSecond": "Endlessly curious",
+      "entrepreneurThird": "See opportunity in every challenge",
+      "playDefinition": "where curiosity leads the way",
+      "playFirst": "How children learn best",
+      "playSecond": "Starts with what kids love",
+      "playThird": "Grows the whole child",
+      "result": "Kids who are curious, bold and versatile, playing their way into real solutions.",
+      "statNote": "of workers’ core skills are expected to change by 2030. Creative thinking, resilience, flexibility and curiosity are rising in importance. Exactly what entrepreneurs at play practice every day.",
+      "statSource": "World Economic Forum",
+      "statLink": "Future of Jobs Report 2025",
+      "statUrl": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/",
+      "eyebrow": "What’s in a name"
+    },
+    "beliefs": {
+      "title": "A new way of seeing *children.*",
+      "intro": "Children growing up in the 21st century need to be more human than any generation before them. They need to think, adapt and solve real problems with their hearts, hands and imaginations.",
+      "eyebrow": "What we believe"
+    },
+    "create": {
+      "eyebrow": "What we grow in every child",
+      "title": "We help kids *CREATE* flow.",
+      "intro": "Play is the work of childhood, and the city is our classroom. Tap a letter to open it.",
+      "why": "Why flow?",
+      "whyText": "Flow is that feeling of being so absorbed in something you love that time disappears. Psychologist Mihaly Csikszentmihalyi named it.",
+      "whyNote": "We spark it in childhood, so kids seek it for life.",
+      "how": "How we build it",
+      "howFirst": "Kids learn through real-life projects.",
+      "howSecond": "Failure and success are both welcome teachers.",
+      "howThird": "We help kids find what unleashes their imagination and joy.",
+      "howFourth": "Play sits at the center of work, even hard work.",
+      "note": "CREATE is also the name of our maker afternoon.",
+      "link": "See CREATE after school",
+      "learn": "Learn",
+      "explore": "Explore",
+      "aspire": "Aspire",
+      "play": "Play"
+    },
+    "apart": {
+      "eyebrow": "What makes us stand out",
+      "title": "Nine things that set *EP* apart",
+      "intro": "Strong academics every morning. Then real-world learning most kids never get."
+    },
+    "family": {
+      "title": "An academic wing of *FamilyCoachMD*",
+      "bio": "Dr. Larisa Che founded FamilyCoachMD to support children and the adults who care for them through psychiatry, family coaching, parenting courses and school consulting.",
+      "program": "Entrepreneurs at Play is its education program. Through enrichment, summer camp and the microschool, children build confidence, practice working with others and learn by doing.",
+      "button": "Meet Dr. Che and FamilyCoachMD",
+      "aboutUrl": "https://www.familycoachmd.com/#about",
+      "epUrl": "https://www.familycoachmd.com/#ep",
+      "bookLine": "Psychiatry · Family coaching · Education",
+      "bookLink": "See EP on FamilyCoachMD"
+    },
+    "partners": {
+      "eyebrow": "Working together",
+      "title": "Partners are our *teachers.*",
+      "intro": "Local businesses and institutions of excellence are EP’s classroom. When you open your doors, children see what real work, real craft and real community look like.",
+      "offer": "In return, we put your name in front of our whole community: on our website and social media, at the end of every podcast episode, at family showcases and in our newsletter.",
+      "seal": "Founding",
+      "sealText": "**Founding Partner.** Our first partners carry the EP Founding Partner title for as long as we work together.",
+      "sealSecond": "Partner",
+      "button": "Partner with us"
+    },
+    "shortcuts": {
+      "name": "Our name",
+      "believe": "What we believe",
+      "create": "CREATE",
+      "apart": "Nine things",
+      "founder": "Founder",
+      "familycoachmd": "FamilyCoachMD",
+      "partners": "Partners",
+      "visit": "Contact"
+    },
+    "nextStep": {
+      "title": "Three ways to join. *One journey.*"
+    }
+  },
+  "statPercent": 39,
+  "seo": {
+    "title": "Who we are · Entrepreneurs at Play",
+    "description": "Why we are called Entrepreneurs at Play, what we believe, and the physician who founded it."
+  },
+  "contact": {
+    "title": "Talk with *us.*",
+    "intro": "Ask a question, or tell us how you’d like to partner with EP. We’ll reply by email."
   }
 }

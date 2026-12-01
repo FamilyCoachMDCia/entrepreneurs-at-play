@@ -5,57 +5,61 @@
 // The header button labels and the door kickers are copy (content/site.json and
 // content/home.json); the door colors are tokens (--door-<program>, main.css) so
 // the editor's color choice reaches every door, the menu and the curtain.
-import { headerCta } from '../content/site.json';
+import { headerCta, headerProgram, navigation } from '../content/site.json';
+import { esc } from './escape-html.js';
+import { seo as homeSeo } from '../content/home.json';
+import { seo as enrichmentSeo } from '../content/enrichment.json';
+import { seo as summerSeo } from '../content/summer.json';
+import { seo as microschoolSeo } from '../content/microschool.json';
+import { seo as aboutSeo } from '../content/about.json';
 import { doors } from '../content/home.json';
+
+export const BRAND_NAME = `${navigation.home} ${navigation.brandEmphasis}`;
+export const BRAND_HTML = `${esc(navigation.home)} <em>${esc(navigation.brandEmphasis)}</em>`;
 
 export const PAGES = {
   home: {
     path: '/',
-    name: 'Entrepreneurs at Play',
-    markHTML: 'Entrepreneurs <em>at Play</em>',
+    name: BRAND_NAME,
+    markHTML: BRAND_HTML,
     tint: 'var(--paper)',
-    title: 'Entrepreneurs at Play · Enrichment, summer camp and microschool in Omaha',
-    description: 'A physician-founded enrichment center in Omaha offering after-school enrichment, summer camp and a mixed-age microschool.',
-    cta: { label: headerCta.home, program: 'golf' },
+    ...homeSeo,
+    cta: { label: headerCta.home, program: headerProgram.home },
   },
   enrichment: {
     path: '/enrichment/',
     num: '01',
     kicker: doors.enrichment.kicker,
-    name: 'Enrichment',
+    name: navigation.enrichment,
     tint: 'var(--door-enrichment)',
-    title: 'After-school enrichment in Omaha · Entrepreneurs at Play',
-    description: 'After-school enrichment in Omaha. Golf starts January 5. More afternoons coming soon. Open to all kids.',
-    cta: { label: headerCta.enrichment, program: 'golf' },
+    ...enrichmentSeo,
+    cta: { label: headerCta.enrichment, program: headerProgram.enrichment },
   },
   summer: {
     path: '/summer/',
     num: '02',
     kicker: doors.summer.kicker,
-    name: 'Summer',
+    name: navigation.summer,
     tint: 'var(--door-summer)',
-    title: 'Summer camp in Omaha · Entrepreneurs at Play',
-    description: 'Longer days of hands-on adventure, 9 a.m. to 3 p.m. Get summer 2027 updates from Entrepreneurs at Play.',
-    cta: { label: headerCta.summer, program: 'summer' },
+    ...summerSeo,
+    cta: { label: headerCta.summer, program: headerProgram.summer },
   },
   microschool: {
     path: '/microschool/',
     num: '03',
     kicker: doors.microschool.kicker,
-    name: 'Microschool',
+    name: navigation.microschool,
     tint: 'var(--door-microschool)',
-    title: 'Microschool in Omaha, ages 2–12 · Entrepreneurs at Play',
-    description: 'A mixed-age microschool with two pathways, The Hatch and The Studio. Join the Fall 2027 waitlist.',
-    cta: { label: headerCta.microschool, program: 'microschool' },
+    ...microschoolSeo,
+    cta: { label: headerCta.microschool, program: headerProgram.microschool },
   },
   about: {
     path: '/about/',
-    name: 'Who we are',
-    markHTML: 'Who we <em>are</em>',
+    name: navigation.about,
+    markHTML: navigation.about === 'Who we are' ? 'Who we <em>are</em>' : esc(navigation.about),
     tint: 'var(--paper-2)',
-    title: 'Who we are · Entrepreneurs at Play',
-    description: 'Why we are called Entrepreneurs at Play, what we believe, and the physician who founded it.',
-    cta: { label: headerCta.about, program: 'general' },
+    ...aboutSeo,
+    cta: { label: headerCta.about, program: headerProgram.about },
   },
 };
 
@@ -70,11 +74,11 @@ export function pageForPath(pathname) {
 // The full-screen color a page arrives under (and the one a click leaves with).
 export function curtainHTML(key, { exit = false } = {}) {
   const p = PAGES[key];
-  const name = p.markHTML || p.name;
+  const name = p.markHTML || esc(p.name);
   return `<div class="curtain${exit ? ' is-exit' : ''}" data-for="${key}" style="--curtain-bg: ${p.tint}" aria-hidden="true">`
     + '<div class="curtain-mark">'
     + (p.num ? `<span class="curtain-num">${p.num}</span>` : '<svg class="curtain-sprout"><use href="#i-sprout"/></svg>')
     + `<strong class="curtain-name">${name}</strong>`
-    + (p.kicker ? `<span class="curtain-kicker">${p.kicker}</span>` : '')
+    + (p.kicker ? `<span class="curtain-kicker">${esc(p.kicker)}</span>` : '')
     + '</div></div>';
 }

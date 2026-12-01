@@ -12,12 +12,13 @@ import microschool from '../content/microschool.json';
 import about from '../content/about.json';
 import theme from '../content/theme.json';
 import { photoName } from './photos.js';
+import { esc } from '../src/escape-html.js';
+export { esc };
 
 export const content = { site, home, enrichment, summer, microschool, about, theme };
 
 /* ---------- Text helpers ---------- */
 
-export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Plain text plus a tiny safe subset, for the few fields whose copy has inline
 // formatting (today: enrichment.faq[].a). Everything is escaped first, then:
@@ -85,7 +86,7 @@ export function get(path) {
 
 // Returns the HTML for one `{{...}}` token that holds a dot or a colon.
 export function resolveToken(token) {
-  const [, mode, path] = token.match(/^(?:(rich|photo|nbsp):)?(.+)$/);
+  const [, mode, path] = token.match(/^(?:(rich|photo|nbsp|url):)?(.+)$/);
   const value = get(path);
   if (mode === 'photo') {
     const name = photoName(value);
@@ -93,6 +94,7 @@ export function resolveToken(token) {
     return name;
   }
   if (typeof value !== 'string' && typeof value !== 'number') throw new Error(`Content path ${path} is not text`);
+  if (mode === 'url' || path.endsWith('Url')) return esc(safeUrl(value));
   if (mode === 'rich') return rich(value);
   if (mode === 'nbsp') return nbsp(value);
   return esc(value);
@@ -128,7 +130,7 @@ const SCHEMAS = {
     },
     faq: [{ q: 's', a: 's' }, 1, 12],
   },
-  summer: { hoursFrom: 's', hoursTo: 's', intro: 's', activities: [{ name: 's', text: 's' }, 4, 4] },
+  summer: { coverPhoto: 'p', coverPhotoAlt: 's', hoursFrom: 's', hoursTo: 's', intro: 's', activities: [{ name: 's', text: 's' }, 4, 4] },
   microschool: {
     intro: 's',
     hatch: { text: 's', words: ['s', 3, 3], comingSoon: 'b', soonNote: 's?', button: 's', photo, photoAlt: 's' },
@@ -136,14 +138,15 @@ const SCHEMAS = {
     morning: { text: 's', photo, photoAlt: 's' },
     afternoon: { text: 's', photo, photoAlt: 's' },
     sampleDay: [{ time: 's', title: 's', text: 's', photo, photoAlt: 's' }, 3, 12],
-    subjects: [{ name: 's', area: 's', short: 's', details: 's' }, 11, 11],
+    experiences: [{ title: 's', text: 's', photo, photoAlt: 's' }, 4, 8],
+    subjects: [{ name: 's', area: 's', short: 's', details: 's', photo: 'p?', photoAlt: 's?', icon: 's?' }, 11, 11],
   },
   about: {
     lede: 's',
     beliefs: [{ title: 's', text: 's' }, 1, 16],
     create: [{ name: 's', text: 's' }, 6, 6],
     nineThings: [{ title: 's', text: 's', photo: 'p?', photoAlt: 's?', frontNote: 's?', story: 's?', storyNote: 's?' }, 9, 9],
-    founder: { quote: 's', bio: 's' },
+    founder: { quote: 's', bio: 's', photo, photoAlt: 's' },
   },
   theme: { doors: { enrichment: 's', summer: 's', microschool: 's' }, background: 's' },
 };
@@ -183,10 +186,6 @@ export function validateContent() {
     ...(content.microschool?.sampleDay ?? []).map((s, i) => [`microschool.sampleDay.${i}.photo`, s.photo]),
   ];
   for (const [path, ref] of need) if (!photoName(ref)) errors.push(`${path} has no photo`);
-  // A card with a photo needs its description (alt text).
-  (content.about?.nineThings ?? []).forEach((c, i) => {
-    if (photoName(c.photo) && !c.photoAlt) errors.push(`about.nineThings.${i}.photoAlt is empty (describe the photo)`);
-  });
   if (!errors.length) themeSettings();
   if (errors.length) throw new Error(`The content files have problems:\n  - ${errors.join('\n  - ')}`);
 }

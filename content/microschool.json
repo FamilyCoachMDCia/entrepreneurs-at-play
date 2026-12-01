@@ -14,7 +14,9 @@
       "discriminant": "library",
       "value": "hatch-blocks"
     },
-    "photoAlt": "A young child playing with wooden blocks"
+    "photoAlt": "A young child playing with wooden blocks",
+    "name": "The Hatch",
+    "lastAge": 6
   },
   "studio": {
     "text": "Advanced academics every morning; real businesses, podcasts and adventures out in the community every afternoon.",
@@ -28,7 +30,8 @@
       "discriminant": "library",
       "value": "studio-making"
     },
-    "photoAlt": "Three children building robotics kits together at a table"
+    "photoAlt": "Three children building robotics kits together at a table",
+    "name": "The Studio"
   },
   "morning": {
     "text": "Children learn in small groups through Socratic discussions.",
@@ -143,67 +146,216 @@
       "name": "Math and Me",
       "short": "Plant: Spring 2027",
       "area": "Mathematics",
-      "details": "Small groups, each child at their own level."
+      "details": "Small groups, each child at their own level.",
+      "icon": "i-builder"
     },
     {
       "name": "Literature Is Lit",
       "short": "Plant: Spring 2027",
       "area": "Language Arts and Literature",
-      "details": "Reading groups, essays and Socratic discussion."
+      "details": "Reading groups, essays and Socratic discussion.",
+      "icon": "i-thinker"
     },
     {
       "name": "Sciencey Stuff",
       "short": "Plant: Spring 2027",
       "area": "Science and Animal Studies",
-      "details": "Experiments, animals and how the world works."
+      "details": "Experiments, animals and how the world works.",
+      "icon": "d-sparkle"
     },
     {
       "name": "Engage and Engineer",
       "short": "Plant: Spring 2027",
       "area": "Engineering and Design",
-      "details": "Builds, prototypes and hackathons."
+      "details": "Builds, prototypes and hackathons.",
+      "icon": "d-plane"
     },
     {
       "name": "Heart and Soil",
       "short": "Plant: Spring 2027",
       "area": "Nature, Mindfulness and SEL",
-      "details": "Outdoors, calm minds and emotional skills."
+      "details": "Outdoors, calm minds and emotional skills.",
+      "icon": "d-leaf"
     },
     {
       "name": "Finance Is Fun",
       "short": "Plant: Spring 2027",
       "area": "Finance and Entrepreneurship",
-      "details": "A student store and a stock market game."
+      "details": "A student store and a stock market game.",
+      "icon": "p-chart"
     },
     {
       "name": "Culture and Cuisine",
       "short": "Plant: Spring 2027",
       "area": "World Cultures, Languages and Life Skills",
-      "details": "French, ASL and cooking from around the world."
+      "details": "French, ASL and cooking from around the world.",
+      "photo": {
+        "discriminant": "library",
+        "value": "cuisine"
+      },
+      "photoAlt": "Culture and cuisine activity",
+      "icon": "i-explorer"
     },
     {
       "name": "Soulful Sounds",
       "short": "Plant: Spring 2027",
       "area": "Arts, Theater, Music and Spirituality",
-      "details": "Music, choir, theater and reflection."
+      "details": "Music, choir, theater and reflection.",
+      "icon": "i-artist"
     },
     {
       "name": "Humane Tech",
       "short": "Plant: Spring 2027",
       "area": "Technology and Media",
-      "details": "From the typewriter to the podcast studio."
+      "details": "From the typewriter to the podcast studio.",
+      "icon": "i-talker"
     },
     {
       "name": "Ubuntu",
       "short": "Plant: Spring 2027",
       "area": "Leadership and Self-Governance",
-      "details": "“I am because we are.”"
+      "details": "“I am because we are.”",
+      "icon": "p-adults"
     },
     {
       "name": "Play",
       "short": "Plant: Spring 2027",
       "area": "Guided and Free Play, Health and PE",
-      "details": "Every day, rain or shine."
+      "details": "Every day, rain or shine.",
+      "icon": "d-sun"
     }
-  ]
+  ],
+  "experiences": [
+    {
+      "title": "The farm",
+      "text": "Animals, soil and the patience of growing things.",
+      "photo": {
+        "discriminant": "library",
+        "value": "hens"
+      },
+      "photoAlt": "A child feeding hens on a grassy hill"
+    },
+    {
+      "title": "The flight deck",
+      "text": "Real cockpits, real questions, new dreams.",
+      "photo": {
+        "discriminant": "library",
+        "value": "flight"
+      },
+      "photoAlt": "Children in a flight simulator"
+    },
+    {
+      "title": "The kitchen",
+      "text": "Measuring, mixing and taking care of others.",
+      "photo": {
+        "discriminant": "library",
+        "value": "cooking"
+      },
+      "photoAlt": "Children preparing food together"
+    },
+    {
+      "title": "The capitol",
+      "text": "Leadership and self-governance, up close.",
+      "photo": {
+        "discriminant": "library",
+        "value": "capitol"
+      },
+      "photoAlt": "A toddler looking up at the Lincoln statue at the Nebraska State Capitol"
+    }
+  ],
+  "copy": {
+    "opening": {
+      "status": "Spring beta at capacity",
+      "eyebrow": "All in",
+      "request": "Request a Fall 2027 waitlist place",
+      "sample": "See a {{sample_day}} in {{studio_name}}",
+      "pathwayLink": "Inside the microschool: two pathways",
+      "beta": "Spring beta",
+      "nextDate": "Fall 2027",
+      "nextStatus": "Waitlist"
+    },
+    "pathways": {
+      "eyebrow": "Microschool · two pathways, one door",
+      "title": "Choose a *pathway* in our microschool.",
+      "intro": "Our logo is a door with a rising sun. In {{hatch_name}}, the sun is just peeking; in {{studio_name}}, it is fully up.",
+      "ageQuestion": "How old is your child?",
+      "ageUnit": "years old",
+      "ageHint": "Slide to your child’s age to see which pathway fits."
+    },
+    "week": {
+      "title": "Minds in the *morning*. The *world* in the afternoon.",
+      "morning": "Microschool mornings",
+      "afternoon": "Microschool afternoons",
+      "legend": "also open after school",
+      "compare": "Compare morning and afternoon photos",
+      "overview": "A week in the *microschool*",
+      "invitation": "Ask about [joining activities after school](/enrichment/) {{open_days}}."
+    },
+    "day": {
+      "summary": "View the sample {{sample_day}} schedule at a glance",
+      "eyebrow": "A day at EP · 9:00 to 4:00, open mic 4:00 to 5:00",
+      "title": "Follow the *sun* through a {{sample_day}}",
+      "introLead": "A sample {{sample_day}} in **{{studio_name}}** (ages {{studio_ages}}): podcast and humane tech day. From 4 to 5 PM, other children join us as",
+      "enrichmentLink": "{{sample_day}} enrichment",
+      "introEnd": "Times are illustrative."
+    },
+    "learner": {
+      "title": "What kind of learner is your *child*?",
+      "intro": "Explore how children with different interests learn in the microschool.",
+      "dayLink": "See it in the day ↓"
+    },
+    "subjects": {
+      "title": "Eleven subjects. One *curious* child.",
+      "intro": "We want children who can solve an equation, write a strong essay, cook a meal, run a small business and speak with confidence.",
+      "contactQuestion": "Questions about the microschool?",
+      "emailLink": "Email us"
+    },
+    "shortcuts": {
+      "pathways": "Pathways",
+      "world": "A week",
+      "day": "A day",
+      "domains": "Subjects",
+      "visit": "Waitlist"
+    }
+  },
+  "seo": {
+    "title": "Microschool in Omaha, ages 2–12 · Entrepreneurs at Play",
+    "description": "A mixed-age microschool with two pathways, The Hatch and The Studio. Join the Fall 2027 waitlist."
+  },
+  "contact": {
+    "title": "Join the *Fall 2027* waitlist.",
+    "intro": "The spring beta is at capacity. Request a place for Fall 2027 and we’ll reply by email with next steps."
+  },
+  "learners": {
+    "builder": {
+      "title": "The builder",
+      "text": "Real products, real customers. Engage and Engineer, CrunchLabs builds and hackathons, and a weekly stock market game.",
+      "icon": "i-builder"
+    },
+    "talker": {
+      "title": "The talker",
+      "text": "Their own podcast, one-on-one speech coaching from experts, and a mini United Nations.",
+      "icon": "i-talker"
+    },
+    "explorer": {
+      "title": "The explorer",
+      "text": "Afternoons out in Omaha: farms, college campuses, flight decks and nature, rain or shine.",
+      "icon": "i-explorer"
+    },
+    "artist": {
+      "title": "The artist",
+      "text": "Music, choir, theater and art with local studios, plus world cuisines in the kitchen.",
+      "icon": "i-artist"
+    },
+    "thinker": {
+      "title": "The deep thinker",
+      "text": "Socratic reading groups, advanced academics at their own pace, and MAP Growth testing to prove it.",
+      "icon": "i-thinker"
+    },
+    "littlest": {
+      "title": "The littlest one",
+      "text": "{{hatch_profile}}: free play, sign language, gentle routines, and big kids from {{studio_name}} who mentor them. Join the list and we’ll share the details first.",
+      "icon": "i-sprout"
+    }
+  }
 }

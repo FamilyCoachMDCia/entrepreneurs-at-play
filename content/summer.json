@@ -5,19 +5,53 @@
   "activities": [
     {
       "name": "Golf",
-      "text": "Practice your swing and explore how money works."
+      "text": "Practice your swing and explore how money works.",
+      "icon": "d-flag"
     },
     {
       "name": "CREATE",
-      "text": "Design, build and test a hands-on project."
+      "text": "Design, build and test a hands-on project.",
+      "icon": "d-hammer"
     },
     {
       "name": "Podcasting",
-      "text": "Prepare questions and record an interview."
+      "text": "Prepare questions and record an interview.",
+      "icon": "i-talker"
     },
     {
       "name": "Culture & Cuisine",
-      "text": "Cook together and discover the culture behind each dish."
+      "text": "Cook together and discover the culture behind each dish.",
+      "icon": "d-whisk"
     }
-  ]
+  ],
+  "coverPhoto": {
+    "discriminant": "library",
+    "value": "horse"
+  },
+  "coverPhotoAlt": "A young child holding a lead rope beside a white horse on a sunny farm",
+  "copy": {
+    "opening": {
+      "eyebrow": "Go deeper · Summer 2027",
+      "title": "Summer *camp*",
+      "button": "Get summer updates",
+      "photoNote": "details coming soon"
+    },
+    "activities": {
+      "title": "Summer *activities*"
+    },
+    "shortcuts": {
+      "summer": "Summer camp",
+      "summerFavorites": "Favorites",
+      "visit": "Get updates",
+      "mobileFavorites": "All-day favorites"
+    }
+  },
+  "seo": {
+    "title": "Summer camp in Omaha · Entrepreneurs at Play",
+    "description": "Longer days of hands-on adventure, 9 a.m. to 3 p.m. Get summer 2027 updates from Entrepreneurs at Play."
+  },
+  "contact": {
+    "title": "Be first to hear about *summer.*",
+    "intro": "Leave your email and we’ll share dates, ages and fees as soon as they’re set."
+  }
 }

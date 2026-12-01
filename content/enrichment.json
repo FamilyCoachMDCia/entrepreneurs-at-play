@@ -31,14 +31,16 @@
   "afternoons": {
     "arts": {
       "name": "Fine arts",
-      "weekLabel": "Fine arts"
+      "weekLabel": "Fine arts",
+      "weekday": "Monday"
     },
     "golf": {
       "name": "Golf · Tuesdays from Jan 5",
       "title": "Golf",
       "weekLabel": "Golf",
       "chipNote": "Tuesdays from Jan 5",
-      "startsLine": "Starts January 5"
+      "startsLine": "Starts January 5",
+      "weekday": "Tuesday"
     },
     "create": {
       "name": "CREATE",
@@ -47,7 +49,8 @@
       "blurb": "Children make and test their own ideas: art, sewing, woodworking and engineering, for example.",
       "hours": "4–6 PM",
       "comingSoon": true,
-      "ask": "Get updates"
+      "ask": "Get updates",
+      "weekday": "Wednesday"
     },
     "podcast": {
       "name": "Podcasting",
@@ -56,7 +59,8 @@
       "blurb": "Children host their own podcast. They interview peers and change-makers across the generations. Kids learn to be creators not just consumers. They learn to communicate boldly and thoughtfully ",
       "hours": "4–5 PM",
       "comingSoon": true,
-      "ask": "Get updates"
+      "ask": "Get updates",
+      "weekday": "Thursday"
     },
     "cuisine": {
       "name": "Culture & Cuisine",
@@ -64,7 +68,8 @@
       "blurb": "Kids learn anthropology, global trade, budgeting, social studies, geography, food and nutrition and cultural appreciation by COOKING food from almost all 7 continents. Food unlocks a new culture weekly.",
       "hours": "4–6 PM",
       "comingSoon": true,
-      "ask": "Get updates"
+      "ask": "Get updates",
+      "weekday": "Friday"
     }
   },
   "faq": [
@@ -84,5 +89,37 @@
       "q": "How much does it cost?",
       "a": "Fees vary by program. [Email us](mailto:{{email}}) for current fees."
     }
-  ]
+  ],
+  "copy": {
+    "opening": {
+      "eyebrow": "Try it · After school in Omaha"
+    },
+    "golf": {
+      "badgeLong": "GOLF · {{golf_days_upper}} · STARTS JAN 5 ·",
+      "badgeShort": "GOLF · {{golf_days_upper}} · JAN 5 ·",
+      "stripButton": "Request a golf spot"
+    },
+    "faq": {
+      "eyebrow": "Quick answers",
+      "title": "Questions parents *ask*"
+    },
+    "shortcuts": {
+      "enrichment": "Afternoons",
+      "faq": "FAQ",
+      "visit": "Request a spot"
+    },
+    "nextStep": {
+      "title": "Where enrichment *leads.*",
+      "summer": "Next",
+      "microschool": "Then"
+    }
+  },
+  "seo": {
+    "title": "After-school enrichment in Omaha · Entrepreneurs at Play",
+    "description": "After-school enrichment in Omaha. Golf starts January 5. More afternoons coming soon. Open to all kids."
+  },
+  "contact": {
+    "title": "Request a spot *after school.*",
+    "intro": "Request a golf spot or ask about another afternoon. We’ll reply by email with availability and next steps."
+  }
 }

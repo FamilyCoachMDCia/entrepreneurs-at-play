@@ -16,6 +16,7 @@ export function runLoader({ gsap, reduce }) {
   const arch = loader.querySelectorAll('.lm-arch');
   const strokes = loader.querySelector('.lm-strokes');
   const full = loader.querySelector('.lm-full');
+  const image = loader.querySelector('img.loader-mark');
   const sun = loader.querySelector('.lm-sun');
   const rays = loader.querySelectorAll('.lm-ray');
   const word = loader.querySelector('.loader-word');
@@ -33,8 +34,7 @@ export function runLoader({ gsap, reduce }) {
 
   if (reduce) {
     // The finished mark, still, then straight into the site.
-    gsap.set(full, { opacity: 1 });
-    gsap.set([sun, rays, word, line], { opacity: 1 });
+    gsap.set([full, image, sun, ...rays, word, line].filter(Boolean), { opacity: 1 });
     return gsap.timeline()
       .from(inner, { opacity: 0, duration: 0.3 })
       .to({}, { duration: 0.5 })
@@ -48,26 +48,26 @@ export function runLoader({ gsap, reduce }) {
   const chars = splitLoaderChars(word);
 
   // Start states (the stylesheet already hides everything until now).
-  gsap.set(arch, { strokeDashoffset: 1 });
-  gsap.set(sun, { y: 18, opacity: 1 });
-  gsap.set(rays, { opacity: 0 });
   gsap.set(word, { opacity: 1 });
   gsap.set(chars, { opacity: 0, y: 24, rotate: -6, scale: 0.78 });
   gsap.set(line, { y: 12, opacity: 0 });
 
   const tl = gsap.timeline();
-  // 1. The arch draws upward from both feet and closes cleanly at the crown.
-  tl.to(arch, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 0.05)
-    .set(full, { opacity: 1 }, 0.7)
-    .set(strokes, { opacity: 0 }, 0.71)
-    // 2. The sun rises from behind the doorway baseline.
-    .to(sun, { y: 0, duration: 0.56, ease: 'power3.out' }, 0.48)
-    // 3. The 8 brick rays fan outward from the center right after the sun rises.
-    .fromTo(rays,
-      { opacity: 0, scale: 0.22, svgOrigin: '180 180' },
-      { opacity: 1, scale: 1, svgOrigin: '180 180', duration: 0.34, ease: 'back.out(2.15)', stagger: { each: 0.048, from: 'center' } }, 0.96)
-    // 4. Each letter of "Entrepreneurs at Play" springs up one by one.
-    .to(chars, {
+  if (image) {
+    tl.from(image, { opacity: 0, scale: 0.85, duration: 0.8, ease: 'power3.out' }, 0.05);
+  } else {
+    gsap.set(arch, { strokeDashoffset: 1 });
+    gsap.set(sun, { y: 18, opacity: 1 });
+    gsap.set(rays, { opacity: 0 });
+    tl.to(arch, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.inOut' }, 0.05)
+      .set(full, { opacity: 1 }, 0.7)
+      .set(strokes, { opacity: 0 }, 0.71)
+      .to(sun, { y: 0, duration: 0.56, ease: 'power3.out' }, 0.48)
+      .fromTo(rays,
+        { opacity: 0, scale: 0.22, svgOrigin: '180 180' },
+        { opacity: 1, scale: 1, svgOrigin: '180 180', duration: 0.34, ease: 'back.out(2.15)', stagger: { each: 0.048, from: 'center' } }, 0.96);
+  }
+  tl.to(chars, {
       opacity: 1, y: 0, rotate: 0, scale: 1,
       duration: 0.42, ease: 'back.out(1.9)',
       stagger: 0.035,

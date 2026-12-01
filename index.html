@@ -32,10 +32,10 @@
       </g>
       <path class="lm-full" fill="#3B5E1A" d="M150,180 V150 A30,30 0 0 1 210,150 V180 H199 V150 A19,19 0 0 0 161,150 V180 Z"/>
     </svg>
-    <p class="loader-word">Entrepreneurs <em>at Play</em></p>
-    <p class="loader-line">A FamilyCoachMD program</p>
+    <p class="loader-word">{{brand_html}}</p>
+    <p class="loader-line">{{site.copy.footer.programLine}}</p>
   </div>
-  <button class="loader-skip" type="button">Skip intro</button>
+  <button class="loader-skip" type="button">{{home.copy.opening.skipIntro}}</button>
 </div>
 
 <!--@site-head-->
@@ -51,10 +51,10 @@
       <span class="rot" aria-hidden="true"><!--@rot-words--></span>
       <svg class="rot-underline" viewBox="0 0 200 20" aria-hidden="true"><use href="#d-underline"/></svg>
     </p>
-    <h1 class="hero-title" id="hero-title" aria-label="Entrepreneurs at Play"><span class="line">Entrepreneurs</span> <span class="line">at <em>Play</em></span><!-- Phones only: the interactive 3D scene beside "at Play" --><span class="hero-toyslot"><svg class="fb fb-slot-1" aria-hidden="true"><use href="#d-sun"/></svg><svg class="fb fb-slot-2" aria-hidden="true"><use href="#d-leaf"/></svg></span></h1>
+    <h1 class="hero-title" id="hero-title" aria-label="{{brand_name}}"><span class="line">{{site.navigation.home}}</span> <span class="line">{{brand_display_emphasis}}</span><!-- Phones only: the interactive visual beside "at Play" --><span class="hero-toyslot"><svg class="fb fb-slot-1" aria-hidden="true"><use href="#d-sun"/></svg><svg class="fb fb-slot-2" aria-hidden="true"><use href="#d-leaf"/></svg><!--hero-art--></span></h1>
     <p class="hero-tag"><span>{{site.tagline}}</span></p>
     <p class="hero-lede">{{home.heroLede}}</p>
-    <a class="link" href="#programs">Compare programs ↓</a>
+    <a class="link" href="#programs">{{home.copy.opening.compare}}</a>
   </div>
   <div class="hero-stage" id="hero-stage">
     <div class="toy-tip" role="status" aria-live="polite"></div>
@@ -64,6 +64,7 @@
       <svg class="fb fb-3"><use href="#d-plane"/></svg>
       <svg class="fb fb-4"><use href="#d-star"/></svg>
       <svg class="fb fb-5"><use href="#d-sparkle"/></svg>
+      <!--hero-art-->
     </div>
   </div>
 </section>

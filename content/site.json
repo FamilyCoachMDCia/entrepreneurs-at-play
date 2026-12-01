@@ -15,5 +15,124 @@
   "footerLine": "Inspiring thinkers, crafting nation builders.",
   "socials": {
     "substack": "https://larisachemd.substack.com/"
+  },
+  "brand": {
+    "shareAlt": "Entrepreneurs at Play, a FamilyCoachMD program in Omaha",
+    "drawings": {}
+  },
+  "copy": {
+    "missing": {
+      "tab": "Page not found · Entrepreneurs at Play",
+      "title": "This page didn’t *sprout*.",
+      "intro": "The page you’re looking for doesn’t exist or has moved. Start from the home page, or go straight to after-school enrichment.",
+      "home": "Go to the home page",
+      "enrichment": "Explore enrichment"
+    },
+    "footer": {
+      "city": "Omaha, Nebraska",
+      "programLine": "A FamilyCoachMD program",
+      "credit": "Site by",
+      "creditName": "Haderach Solutions",
+      "creditUrl": "https://www.haderach.com.br"
+    },
+    "menu": {
+      "explore": "Explore",
+      "onPage": "On this page",
+      "more": "More",
+      "skip": "Skip to content",
+      "socialPending": "Coming soon",
+      "toggle": "Open menu",
+      "close": "Close menu",
+      "announcements": "Announcements"
+    },
+    "form": {
+      "emailNote": "Email us directly:",
+      "prepare": "Prepare your request here, then send it from your email app.",
+      "emailHelp": "This opens your email app with the request filled in. Press Send there to contact us. We’ll reply by email.",
+      "copyRequest": "Copy request for webmail",
+      "submit": "Prepare my email",
+      "programHint": "Pick a program above.",
+      "childAge": "Child’s age",
+      "copyAddress": "Copy",
+      "email": "Email",
+      "message": "Message",
+      "optional": "(optional)",
+      "selectAge": "Select",
+      "otherAge": "Other age",
+      "topic": "What is it about?",
+      "program": "Program",
+      "moreTopics": "Asking about a program?",
+      "morePrograms": "Looking for another program?",
+      "yourName": "Your name",
+      "parentName": "Parent or guardian name",
+      "selectProgram": "Select a program",
+      "summaryPrefix": "Your request:",
+      "copied": "Request copied. Paste it into your email app and send it to",
+      "copyFallback": "Copy the selected request into your email app.",
+      "emailOpened": "If your email app opened, press Send there. You can also write to",
+      "ageRestriction": "This program is for ages {min}–{max}."
+    },
+    "formChoices": {
+      "summer": "Summer camp",
+      "summerNote": "Updates",
+      "summerEmail": "Summer camp updates",
+      "microschool": "Fall 2027 waitlist",
+      "microschoolNote": "{{hatch_name}} & {{studio_name}}",
+      "microschoolEmail": "Fall 2027 microschool waitlist",
+      "hatch": "{{hatch_name}} · updates",
+      "hatchNote": "Ages {{hatch_ages}}",
+      "generalHeading": "Talk with us",
+      "general": "General question",
+      "generalNote": "About EP",
+      "partner": "Partner with EP",
+      "partnerNote": "Businesses and institutions"
+    }
+  },
+  "settings": {
+    "email": "Grow@familycoachmd.com",
+    "openingDate": "January 4, 2027",
+    "copyrightYear": 2026
+  },
+  "navigation": {
+    "home": "Entrepreneurs",
+    "enrichment": "Enrichment",
+    "summer": "Summer",
+    "microschool": "Microschool",
+    "about": "Who we are",
+    "brandEmphasis": "at Play",
+    "homeLabel": "Home",
+    "partners": "Partner with us",
+    "contact": "Contact",
+    "doorOpen": "Open"
+  },
+  "headerProgram": {
+    "home": "golf",
+    "enrichment": "golf",
+    "summer": "summer",
+    "microschool": "microschool",
+    "about": "general"
+  },
+  "tickerLinks": {
+    "golf": "/enrichment/#golf",
+    "afterSchool": "/enrichment/",
+    "microschool": "/microschool/#visit"
+  },
+  "menuCards": {
+    "enrichment": {
+      "kicker": "01 · Try it",
+      "description": "After-school afternoons, open to all kids"
+    },
+    "summer": {
+      "kicker": "02 · Go deeper",
+      "description": "Longer days of hands-on adventure"
+    },
+    "microschool": {
+      "kicker": "03 · All in",
+      "description": "Ages 2–12 · Fall 2027 waitlist"
+    },
+    "about": {
+      "kicker": "Meet us",
+      "description": "Our name, what we believe and our founder"
+    }
   }
 }

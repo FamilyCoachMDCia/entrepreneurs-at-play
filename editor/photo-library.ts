@@ -18,6 +18,7 @@ export const PHOTO_LIBRARY: Array<{ value: string; label: string }> = [
   { value: 'day-reading', label: 'Two children reading under a blanket fort' },
   { value: 'day-uplift', label: 'Children celebrating with high fives' },
   { value: 'flight', label: 'Children in a flight simulator' },
+  { value: 'founder', label: 'Dr. Larisa Che, founder of Entrepreneurs at Play' },
   { value: 'garden', label: 'Garden' },
   { value: 'golf', label: 'Golf club and ball on the green' },
   { value: 'guitar', label: 'Acoustic guitar' },

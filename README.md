@@ -188,10 +188,10 @@ visitor sends the email from that app.
 
 ## Publishing extras
 
-`public/robots.txt`, `public/sitemap.xml`, `public/404.html` and `vercel.json`
+`public/robots.txt`, `public/sitemap.xml`, `404.html` and `vercel.json`
 (short links `/golf`, `/t6` (old, same target), `/waitlist`, `/contact`) assume the current domain
 (https://entrepreneurs-at-play.vercel.app). Update them and `url` in
-`src/site-config.js` when the final domain is chosen. Old links to `/#section`
+`src/site-facts.js` when the final domain is chosen. Old links to `/#section`
 are forwarded to the new pages by a small script in the home page head.
 
 ## Assets and tools

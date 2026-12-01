@@ -23,6 +23,8 @@ import { photoSlug } from '../build/photos.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SRC = join(root, 'content', 'photos');
 const OUT = join(root, 'public', 'img');
+const ART_SRC = join(root, 'content', 'artwork');
+const ART_OUT = join(root, 'public', 'artwork');
 const CACHE = join(root, 'node_modules', '.cache', 'ep-photos.json');
 const EXT = /\.(jpe?g|png|webp|avif|tiff?|gif)$/i;
 const force = process.argv.includes('--force');
@@ -110,3 +112,22 @@ if (done) {
   writeFileSync(CACHE, JSON.stringify(cache, null, 2));
 }
 console.log(`photos: ${files.length} upload${files.length === 1 ? '' : 's'} in content/photos, ${done} exported`);
+
+
+// Keep logos and drawings in their original colors, with transparency.
+const artwork = walk(ART_SRC).filter((file) => EXT.test(file));
+const artNames = new Set();
+for (const file of artwork) {
+  const name = photoSlug(relative(ART_SRC, file));
+  if (!name || artNames.has(name)) {
+    throw new Error(`Invalid or duplicate artwork filename: ${relative(ART_SRC, file)}`);
+  }
+  artNames.add(name);
+  mkdirSync(ART_OUT, { recursive: true });
+  await sharp(file)
+    .rotate()
+    .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+    .png()
+    .toFile(join(ART_OUT, `${name}.png`));
+}
+if (artwork.length) console.log(`artwork: ${artwork.length} image(s) exported`);

@@ -1,13 +1,4 @@
-// Single source for facts that change over time. index.html and the other
-// pages use them as {{key}} tokens (replaced at build by vite.config.js);
-// JS imports them too.
-//
-// Two kinds of settings live here and in content/:
-// - what is code: the site address, the contact email and the opening date
-//   (site-facts.js) and the *structure* of the week (this file: which activity
-//   sits on which weekday, its icon, anchor and color);
-// - what is copy (content/*.json, edited in the editor): names, blurbs, hours and
-//   the "coming soon" flags of each afternoon, and the social links.
+// Combines Keystatic's schedule and contact details with the site's routes and visuals.
 import site from '../content/site.json';
 import enrichment from '../content/enrichment.json';
 import { SITE as FACTS } from './site-facts.js';
@@ -22,9 +13,8 @@ export const SITE = {
   },
 };
 
-// The school week, in one place. Moving an activity to another day means
-// changing its `weekday` in STRUCTURE: the day strip, the enrichment cards, the
-// microschool week, the request form and the sample day all follow.
+// The day strip, weekly schedule, request form and sample day follow the
+// activity weekdays in content/enrichment.json.
 // - open:      also open to other children after school (the marigold dot)
 // - sampleDay: the day "Follow the sun" walks through
 // - anchor:    the id of its card on /enrichment/
@@ -33,13 +23,10 @@ export const SITE = {
 //              the form says "coming soon"
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
-// Code-only part of each afternoon.
-// 14/11/2026, Dr. Che's voice note: the makerspace partners can host on
-// Wednesdays, so CREATE moves there and Thursday becomes Tech Thursday
-// (humane tech and the podcast). Golf stays on Tuesday.
+// Stable IDs, icons and original weekdays for existing content.
 const STRUCTURE = [
   { key: 'arts', weekday: 'Monday', icon: 'i-artist', open: false },
-  { key: 'golf', weekday: 'Tuesday', chip: 'Golf', strip: 'Golf', icon: 'd-flag', open: true, anchor: 'golf', hours: 'See dates and times' },
+  { key: 'golf', weekday: 'Tuesday', icon: 'd-flag', open: true, anchor: 'golf', hours: 'See dates and times' },
   { key: 'create', weekday: 'Wednesday', icon: 'd-hammer', open: true, anchor: 'enr-create', tint: 'var(--tint-green)', tab: '#3B5E1A' },
   { key: 'podcast', weekday: 'Thursday', icon: 'i-talker', open: true, sampleDay: true, anchor: 'enr-podcast', tint: 'var(--tint-sun)', tab: '#744A26' },
   { key: 'cuisine', weekday: 'Friday', icon: 'd-whisk', open: true, anchor: 'enr-cuisine', tint: 'var(--tint-clay)', tab: '#B8894C' },
@@ -49,7 +36,10 @@ export const SCHEDULE = STRUCTURE.map((s) => {
   const c = enrichment.afternoons[s.key];
   return {
     ...s,
+    weekday: WEEKDAYS.includes(c.weekday) ? c.weekday : s.weekday,
     name: c.name,
+    chip: s.key === 'golf' ? c.weekLabel : undefined,
+    strip: s.key === 'golf' ? c.weekLabel : undefined,
     week: c.weekLabel,
     title: c.title || undefined,
     chipNote: c.chipNote || undefined,

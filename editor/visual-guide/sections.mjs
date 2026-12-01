@@ -73,12 +73,14 @@ pageSections(micro, 'microschool', [
   ['week', '#world', 'copy.week.title', { title: 'h2' }],
   ['week-list', '.week-overview', 'copy.week.overview copy.week.invitation copy.week.legend', { overview: 'h3', invitation: '.week-overview > p', legend: '.week-legend' }],
   ['experiences', '.tiles', 'experiences', { photo: '.tile img', photoAlt: '.tile img', title: '.tile .pill', text: '.tile p' }],
-  ['day-head', '.day-head', 'copy.day', { title: 'h2', eyebrow: '.eyebrow', introLead: '.day-note', enrichmentLink: '.day-note a', introEnd: '.day-note' }],
   ['day-summary', '.schedule-summary', 'copy.day.summary', { summary: 'summary' }],
-  ['day-card', '.day-steps > li:first-child', 'sampleDay', { time: 'time', title: 'h3', text: 'p', photo: 'img', photoAlt: 'img' }],
   ['subjects', '#domains', 'subjects copy.subjects', { title: 'h2', intro: '.sub', name: '.packet-front strong', short: '.packet-front small', icon: '.packet-front svg' }],
   ['question', '.micro-questions', 'copy.subjects.contactQuestion copy.subjects.emailLink', { contactQuestion: '.micro-questions', emailLink: 'a' }],
 ]);
+crop('microschool-day-live', micro, '#day', {
+  'microschool.copy.day': { title: 'h2', eyebrow: '.eyebrow', introLead: '.day-note', enrichmentLink: '.day-note a', introEnd: '.day-note' },
+  'microschool.sampleDay': { time: '.day-times span', title: '.day-steps > li:nth-child(4) h3', text: '.day-steps > li:nth-child(4) p', photo: '.day-photos img', photoAlt: '.day-photos img' },
+}, { prepare: 'day' });
 crop('microschool-learners-open', micro, '#learner', {
   'microschool.copy.learner': { title: 'h2', intro: '.sub', dayLink: '.learner-card a' },
   ...Object.fromEntries(['builder', 'talker', 'explorer', 'artist', 'thinker', 'littlest'].map((key) => [

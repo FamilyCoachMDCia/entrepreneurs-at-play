@@ -619,10 +619,41 @@ function sundial({ gsap, reduce, lenis }) {
   const steps = gsap.utils.toArray('.day-steps li');
   if (reduce || steps.length < 2) return; // plain timeline stays
 
+  const arc = section.querySelector('.sun-arc');
   const arcProgress = section.querySelector('.sun-arc-progress');
+  const sunGroup = section.querySelector('.sun');
+  const sunBody = section.querySelector('.sun-body');
+  const sunRays = section.querySelector('.sun-rays');
   const sunGlow = section.querySelector('.sun-glow');
   const nav = section.querySelector('.day-nav');
   const mm = gsap.matchMedia();
+
+  // Place the sun and golden progress trail from the exact same SVG arc length
+  // so the sun center is locked pixel-for-pixel onto the dotted arc at every frame.
+  const arcLen = arc?.getTotalLength?.() || 0;
+  if (arcProgress && arcLen) {
+    arcProgress.style.strokeDasharray = `${arcLen}`;
+    arcProgress.style.strokeDashoffset = `${arcLen}`;
+  }
+  const placeSun = (p) => {
+    const clamped = Math.max(0, Math.min(1, p));
+    if (arc && sunGroup && arcLen) {
+      const pt = arc.getPointAtLength(clamped * arcLen);
+      sunGroup.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+    }
+    if (arcProgress && arcLen) {
+      arcProgress.style.strokeDashoffset = `${(arcLen * (1 - clamped)).toFixed(2)}`;
+    }
+    if (sunBody) {
+      // Gentle midday bloom around the sun's own local (0, 0) center.
+      const scale = 0.94 + Math.sin(clamped * Math.PI) * 0.16;
+      sunBody.setAttribute('transform', `scale(${scale.toFixed(3)})`);
+    }
+    if (sunRays) {
+      sunRays.setAttribute('transform', `rotate(${(clamped * 360).toFixed(2)})`);
+    }
+  };
+  placeSun(0);
 
   // Subtle living halo around the sun whenever motion is active.
   if (sunGlow) {
@@ -690,7 +721,7 @@ function sundial({ gsap, reduce, lenis }) {
     gsap.set(photos.slice(1), { opacity: 0, scale: 1.07, y: 22, rotation: 2.2 });
     gsap.set(times[0], { yPercent: 0 });
     gsap.set(times.slice(1), { yPercent: 100 });
-    if (arcProgress) gsap.set(arcProgress, { drawSVG: '0%' });
+    placeSun(0);
 
     const tl = buildTimeline(n, steps, times, photos, setActive);
     const st = tl.scrollTrigger;
@@ -713,7 +744,7 @@ function sundial({ gsap, reduce, lenis }) {
       photosBox.removeAttribute('aria-hidden');
       if (nav) { nav.replaceChildren(); nav.hidden = true; }
       gsap.set([...steps, ...photos], { clearProps: 'opacity,transform' });
-      if (arcProgress) gsap.set(arcProgress, { clearProps: 'strokeDashoffset,strokeDasharray' });
+      placeSun(0);
       section.classList.remove('is-pinned');
       gsap.set(section, { clearProps: 'backgroundColor' });
     };
@@ -722,16 +753,15 @@ function sundial({ gsap, reduce, lenis }) {
   // Mobile / ultra-short screens: no pin, but the sun still journeys across the
   // arc as you scroll through the day and each moment animates gently into view.
   mm.add('(max-width: 767px), (max-height: 539px)', () => {
-    if (arcProgress) gsap.set(arcProgress, { drawSVG: '0%' });
-    const mobileTl = gsap.timeline({
-      defaults: { ease: 'none' },
+    const sunState = { p: 0 };
+    placeSun(0);
+    gsap.to(sunState, {
+      p: 1, ease: 'none', duration: 1,
+      onUpdate: () => placeSun(sunState.p),
       scrollTrigger: {
         trigger: section, start: 'top 75%', end: 'bottom 35%', scrub: 0.6,
       },
     });
-    mobileTl.to('.sun', { motionPath: { path: '.sun-arc', align: '.sun-arc', alignOrigin: [0.5, 0.5] }, duration: 1 }, 0)
-      .to('.sun-rays', { rotation: 360, svgOrigin: '0 0', duration: 1 }, 0);
-    if (arcProgress) mobileTl.to(arcProgress, { drawSVG: '0% 100%', duration: 1 }, 0);
 
     steps.forEach((li) => {
       gsap.fromTo(li, { y: 28, opacity: 0 }, {
@@ -742,6 +772,7 @@ function sundial({ gsap, reduce, lenis }) {
   });
 
   function buildTimeline(n, steps, times, photos, setActive) {
+    const sunState = { p: 0 };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -753,17 +784,11 @@ function sundial({ gsap, reduce, lenis }) {
       },
     });
 
-    tl.to('.sun', { motionPath: { path: '.sun-arc', align: '.sun-arc', alignOrigin: [0.5, 0.5] }, duration: n - 1 }, 0)
-      .to('.sun-rays', { rotation: 360, svgOrigin: '0 0', duration: n - 1 }, 0)
-      .to('.sun', { keyframes: { scale: [0.92, 1.06, 1.12, 1.05, 0.94] }, svgOrigin: '0 0', duration: n - 1 }, 0)
+    tl.to(sunState, { p: 1, duration: n - 1, onUpdate: () => placeSun(sunState.p) }, 0)
       .to(section, {
         keyframes: { backgroundColor: [token('--paper') || '#FFFFFF', '#FDF6E7', '#F4F8F4', '#FBF1DF', '#F3E5D5'] },
         duration: n - 1,
       }, 0);
-
-    if (arcProgress) {
-      tl.to(arcProgress, { drawSVG: '0% 100%', duration: n - 1 }, 0);
-    }
 
     for (let k = 1; k < n; k++) {
       const at = k - 0.5;

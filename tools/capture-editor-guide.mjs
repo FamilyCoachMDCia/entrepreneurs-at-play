@@ -74,6 +74,56 @@ function preparePage(mode, origin) {
       panel.querySelector('.learner-text').textContent = chip.dataset.profile || '';
     }
   }
+  if (mode === 'day') {
+    const section = document.querySelector('.day');
+    if (section) {
+      section.classList.add('is-pinned');
+      section.style.backgroundColor = '#FDF6E7';
+      const pin = section.querySelector('.day-pin');
+      if (pin) Object.assign(pin.style, { height: 'auto', minHeight: '0', paddingTop: '28px', paddingBottom: '28px' });
+      const steps = [...section.querySelectorAll('.day-steps > li')];
+      const timesBox = section.querySelector('.day-times');
+      const photosBox = section.querySelector('.day-photos');
+      const nav = section.querySelector('.day-nav');
+      const focusIdx = Math.min(3, steps.length - 1); // 11:00 mid-morning showcase
+      if (timesBox && photosBox && steps.length) {
+        const span = document.createElement('span');
+        span.textContent = steps[focusIdx].querySelector('time')?.textContent || '';
+        timesBox.replaceChildren(span);
+        const img = steps[focusIdx].querySelector('img');
+        if (img) {
+          img.loading = 'eager';
+          img.style.opacity = '1';
+          photosBox.replaceChildren(img);
+        }
+        steps.forEach((li, i) => { li.style.opacity = i === focusIdx ? '1' : '0'; li.style.visibility = i === focusIdx ? 'visible' : 'hidden'; });
+        if (nav) {
+          nav.replaceChildren(...steps.map((li, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'day-pill';
+            btn.textContent = li.querySelector('time')?.textContent || '';
+            if (i === focusIdx) btn.setAttribute('aria-current', 'step');
+            return btn;
+          }));
+          nav.hidden = false;
+        }
+      }
+      const arc = section.querySelector('.sun-arc');
+      const prog = section.querySelector('.sun-arc-progress');
+      const sun = section.querySelector('.sun');
+      if (arc && sun) {
+        const len = arc.getTotalLength();
+        const frac = steps.length > 1 ? focusIdx / (steps.length - 1) : 0.375;
+        const pt = arc.getPointAtLength(len * frac);
+        sun.setAttribute('transform', `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`);
+        if (prog) {
+          prog.style.strokeDasharray = `${len}`;
+          prog.style.strokeDashoffset = `${(len * (1 - frac)).toFixed(2)}`;
+        }
+      }
+    }
+  }
   if (mode === 'navigation') {
     const header = document.querySelector('.site-head');
     const subnav = document.querySelector('.subnav');

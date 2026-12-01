@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { heroToys } from '../content/home.json';
+import { esc } from './escape-html.js';
 
 // 02 · Hero "toy box": clay-like toys, one per thing that sets EP apart.
 // Built procedurally (no model downloads). Toys float, drift away from the
@@ -8,7 +10,7 @@ const C = {
   sage: 0xA9AE93, ochre: 0xB8894C, clay: 0x744A26, marigold: 0xF2B33D, tan: 0xBDAF90,
 };
 
-const TOYS = [
+const DEFAULT_TOYS = [
   // Names follow "Nine things that set EP apart" on /about/.
   { key: 'golf', name: 'Golf', line: 'Weekly coaching builds focus, patience and honesty.' },
   { key: 'mic', name: 'Podcasting and communication', line: 'Kids host their own podcast, interviewing local changemakers.' },
@@ -19,6 +21,12 @@ const TOYS = [
   { key: 'leaf', name: 'Nature and play', line: 'Daily free play, plus time in nature.' },
   { key: 'globe', name: 'Culture and cuisine', line: 'A foreign language and world cultures, learned through food.' },
 ];
+
+const TOYS = DEFAULT_TOYS.map((t) => ({
+  key: t.key,
+  name: heroToys?.[t.key]?.name || t.name,
+  line: heroToys?.[t.key]?.line || t.line,
+}));
 
 const clay = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0, ...extra });
 
@@ -258,7 +266,7 @@ export function initToys(stage, { compact = false, isPaused = () => false, reduc
     toy.userData.bounce = 1;
     if (!tip) return;
     const r = stage.getBoundingClientRect();
-    tip.innerHTML = `<strong>${toy.userData.name}</strong>${toy.userData.line}`;
+    tip.innerHTML = `<strong>${esc(toy.userData.name)}</strong>${esc(toy.userData.line)}`;
     tip.style.left = `${e.clientX - r.left}px`;
     tip.style.top = `${e.clientY - r.top}px`;
     tip.style.transition = 'opacity .25s';

@@ -447,9 +447,9 @@ function nameStrip() {
       <span class="door-leaf name-strip-card">
       <span class="eyebrow" id="name-strip-title">{{home.copy.programs.storyTitle}}</span>
       <span class="name-strip-eq">
-        <span class="ns-term">Entrepreneurs</span>
+        <span class="ns-term">{{site.navigation.home}}</span>
         <span class="ns-op" aria-hidden="true">+</span><span class="sr-only">plus</span>
-        <span class="ns-term ns-play">at <em>Play</em></span>
+        <span class="ns-term ns-play">{{brand_display_emphasis}}</span>
         <span class="ns-op" aria-hidden="true">=</span><span class="sr-only">equals</span>
         <span class="ns-result">${esc(home.nameStrip.result)}</span>
       </span>
@@ -786,7 +786,7 @@ function nineThings() {
     const [icon, tint] = NINE_ART[i];
     const front = name
       ? `<figure class="card-front"><img data-photo="${name}" sizes="(max-width: 767px) 78vw, 380px" alt="${esc(c.photoAlt || c.title)}" loading="lazy"></figure>`
-      : `<div class="card-front card-art" style="--art: var(--tint-${tint})" aria-hidden="true"><svg><use href="#${icon}"/></svg><span class="doodle-note">${esc(c.frontNote || '')}</span></div>`;
+      : `<div class="card-front card-art" style="--art: var(--tint-${tint})" aria-hidden="true"><svg><use href="#${esc(c.icon || icon)}"/></svg><span class="doodle-note">${esc(c.frontNote || '')}</span></div>`;
     const back = c.story
       ? `
           <div class="card-back" id="story-${n}" aria-hidden="true" inert><p>${esc(c.story)}</p><span class="doodle-note">${esc(c.storyNote || '')}</span></div>

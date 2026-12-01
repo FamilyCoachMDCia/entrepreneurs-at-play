@@ -21,5 +21,6 @@ export const DRAWINGS = {
   "d-taco": "Taco",
   "d-hammer": "Hammer",
   "d-whisk": "Whisk",
+  "d-mail": "Envelope",
   "d-leaves": "Pair of leaves"
 };

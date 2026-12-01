@@ -1,75 +1,56 @@
 # How to edit the Entrepreneurs at Play website
 
 A short guide for Dr. Che. You change words, photos and colors in a simple editor.
-When you press **Save**, the change goes live on the website in about 1 to 2 minutes.
+When you press **Save** (top right), your change goes live on the website in about 1 to 2 minutes.
 
 ## 1. Sign in
 
 1. Open the editor: **[Open the EP editor](https://entrepreneurs-at-play-editor.vercel.app/keystatic)**
 2. Click **Sign in** and use the email you created your Keystatic account with.
-3. On the left you will see the pages: Home page, Enrichment, Summer, Microschool,
-   Who we are, and "Whole site" and "Colors".
+3. On the left you will see the pages: **Home page**, **Enrichment**, **Summer**, **Microschool**, **Who we are**, plus **Whole site** and **Colors**.
 
-## 2. Change a sentence
+## 2. See where every edit appears (Website previews)
 
-1. Click the page on the left (for example **Home page**).
-2. Find the box with the sentence. The small gray note under each box tells you what it
-   changes and how long it can be (for example "max 70 characters").
-3. Click in the box and type.
-4. Click **Save** at the top. Wait 1 to 2 minutes and refresh the website.
+- Next to every box, you will see a real screenshot of the website with a **purple arrow** pointing to the exact text or picture you are editing.
+- Click any screenshot (or **Zoom**) to see it larger.
+- At the top of each page, you can turn **Website previews: ON / OFF** any time you want a more compact view.
 
-If you type too much, the box turns red and Save will not work. Shorten the sentence
-and try again. That is on purpose: it keeps the pages looking right.
+## 3. Change words
 
-Tip: "Whole site" holds the tagline ("The world is our canvas, Play is our guide."),
-the announcement bar at the top of every page, and the footer.
+1. Pick a page on the left (for example **Home page** or **Microschool**).
+2. Everything is listed in the same order as the website, from top to bottom.
+3. Click in a box and type.
+4. Click the blue **Save** button at the top right. Wait 1 to 2 minutes and refresh the website.
 
-## 3. Swap a photo
+If you type too much, the box turns red and Save will not work. Shorten the sentence and try again — that keeps the page layout looking neat.
 
-1. Open the page and find the photo. The editor shows the current library photo or upload.
-   - **Enrichment → Golf block → Golf card photo**
-   - **Summer → Main summer camp photo**
-   - **Microschool → The Hatch, The Studio, Mornings, Afternoons, A sample day, Photos of real-world experiences, or The eleven subjects**
-   - **Who we are → Founder** for the portrait on Home, or **Nine things that set EP apart** for the pictures on those cards
-2. Choose **Upload a new photo**, then click to pick a picture from your computer.
-   Or choose **A photo from the library** to use one that is already on the site.
-3. Follow the suggested shape beside the field. Horizontal photos suit most cards,
-   and a vertical photo suits the founder portrait.
-4. Fill in **Photo description**. Write one simple sentence about what the picture shows,
-   for example "Three children building a robot at a table". It helps people who use
-   screen readers.
+## 4. See and swap any photo
+
+Every photo on the website is editable:
+- **Enrichment → Golf & Finance card**
+- **Summer → Main summer camp photo** (right at the top)
+- **Microschool → The Hatch, The Studio, Mornings, Afternoons, Real-world experiences photo gallery, Follow the sun through a Thursday — schedule & photos, or The eleven subjects**
+- **Who we are → Founder: Dr. Larisa Che** (portrait on Home) or **Nine things that set EP apart**
+
+To change a photo:
+1. You will immediately see the **Current photo** preview.
+2. To pick another photo already on the site, click **Browse all site photos** and click any thumbnail.
+3. To upload your own picture from your computer, change the dropdown to **Upload a new photo from my computer** and click **Choose file**.
+4. Update **Photo description** with one short sentence describing what is in the picture.
 5. Click **Save**.
 
-The website makes the photo smaller and removes hidden camera and location data for you.
+The website automatically optimizes your photo and removes hidden camera/location data.
 
-For the logo, browser icons, link preview image and drawings used across the site,
-open **Whole site → Logos and link preview image**. For the Home illustration or
-the drawings on the program doors, open **Home page**.
+For the logo, browser icons, link preview image and shared drawings, open **Whole site → Logos, browser icons & link preview image**.
 
-## 4. Change a door color or the background
+## 5. Change colors
 
 1. Click **Colors** on the left.
-2. Under **Program colors**, pick a color for Enrichment, Summer and Microschool.
-   The choices are Sand, Sun, Tan, Clay blush, Sage and Mist. They are chosen so the
-   writing always stays easy to read.
-3. Under **Page background**, pick White (today's look), Cream, Linen or Milk.
-   The notebook grid always stays.
-4. Click **Save**.
-
-## 5. Mark something "Coming soon"
-
-Days of the week, The Hatch and some sessions have a **Coming soon** box.
-Tick it to show the "Coming soon" tag. Untick it when it is confirmed.
+2. Pick colors for **Enrichment**, **Summer** and **Microschool** (all choices keep text easy to read) or pick the **Page background** (White, Milk, Linen or Cream).
+3. Click **Save**.
 
 ## Please remember
 
-- **The website is public, and so is its history.** Never type phone numbers, home
-  addresses, or children's names or faces without permission from the family.
-  Anything you save can be seen by anyone.
-- Every Save goes live. There is no draft, so read it once before you click Save.
-- Some things (layout, animations, the contact form, new sections) are done by Ithalo.
-
-## If something looks wrong
-
-Do not worry. **Message Ithalo.** Every change can be undone in a few seconds, and
-nothing you do in the editor can break the website for good.
+- **The website is public, and so is its history.** Never type phone numbers, home addresses, or upload photos of children without permission from their families.
+- Every **Save** publishes directly (there is no draft).
+- If anything ever looks wrong, **message Ithalo** — every change can be undone in seconds.

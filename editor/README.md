@@ -106,3 +106,11 @@ Photo fields store `{ "discriminant": "library" | "upload" | "none", "value": ..
 `photo-library.ts` lists the library photos by name (the files in `../public/img`).
 
 See [GUIDE.md](GUIDE.md) for the editing walkthrough.
+
+## Refresh the website reference images
+
+From the site root, run `npm run build` and then `node tools/capture-editor-guide.mjs`.
+The script captures the public build in Edge or Chromium and updates the images
+and marker positions. Set `CHROME_PATH` or `EDGE_PATH` if the browser is installed
+somewhere other than the default Windows Edge path. Field locations are defined
+in `visual-guide/sections.mjs`.

@@ -36,6 +36,7 @@ export const SCHEDULE = STRUCTURE.map((s) => {
   const c = enrichment.afternoons[s.key];
   return {
     ...s,
+    icon: c.icon || s.icon,
     weekday: WEEKDAYS.includes(c.weekday) ? c.weekday : s.weekday,
     name: c.name,
     chip: s.key === 'golf' ? c.weekLabel : undefined,

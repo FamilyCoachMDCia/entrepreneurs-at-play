@@ -83,6 +83,7 @@
       "photo": {
         "discriminant": "none"
       },
+      "icon": "i-explorer",
       "frontNote": "Model UN",
       "story": "In Nebraska, Model United Nations has mostly lived on college campuses and at a high school conference. EP is bringing it to younger kids.",
       "storyNote": "future diplomats"
@@ -95,6 +96,7 @@
         "value": "business-fair"
       },
       "photoAlt": "A young entrepreneur explaining his product to a customer at a business fair",
+      "icon": "d-sparkle",
       "story": "One of our young entrepreneurs at a real business fair: greeting customers, explaining his product, making the sale himself.",
       "storyNote": "he did the math himself!"
     },
@@ -104,6 +106,7 @@
       "photo": {
         "discriminant": "none"
       },
+      "icon": "d-coin",
       "frontNote": "save · spend · invest"
     },
     {
@@ -112,6 +115,7 @@
       "photo": {
         "discriminant": "none"
       },
+      "icon": "d-flag",
       "frontNote": "Tee time",
       "story": "Golf builds focus, patience, honesty and self-control, and it’s a game they can share with mentors for life.",
       "storyNote": "fore!"
@@ -122,6 +126,7 @@
       "photo": {
         "discriminant": "none"
       },
+      "icon": "i-talker",
       "frontNote": "On the mic",
       "story": "Children interview local business owners, record their conversations and learn how an episode comes together.",
       "storyNote": "on air!"
@@ -132,6 +137,7 @@
       "photo": {
         "discriminant": "none"
       },
+      "icon": "d-hammer",
       "frontNote": "measure twice"
     },
     {
@@ -142,6 +148,7 @@
         "value": "guitar-detail"
       },
       "photoAlt": "Detail of an acoustic guitar",
+      "icon": "d-sparkle",
       "story": "Children explore music, choir and theater through practice and performance.",
       "storyNote": "first chords"
     },
@@ -153,6 +160,7 @@
         "value": "baking-licensed"
       },
       "photoAlt": "A girl rolling out dough in a kitchen",
+      "icon": "d-sparkle",
       "story": "Every dish comes with its own words, stories and manners. On {{cuisine_day}}s, Culture & Cuisine brings those traditions into the kitchen.",
       "storyNote": "bon appétit!"
     },
@@ -164,6 +172,7 @@
         "value": "nature-play"
       },
       "photoAlt": "A child and a cat watching the sky together in a field",
+      "icon": "d-sparkle",
       "story": "Childhood is for getting your hands dirty and your mind inspired. Real work outdoors, rain or shine, builds grit.",
       "storyNote": "under the open sky"
     }

@@ -32,7 +32,8 @@
     "arts": {
       "name": "Fine arts",
       "weekLabel": "Fine arts",
-      "weekday": "Monday"
+      "weekday": "Monday",
+      "icon": "i-artist"
     },
     "golf": {
       "name": "Golf · Tuesdays from Jan 5",
@@ -40,7 +41,8 @@
       "weekLabel": "Golf",
       "chipNote": "Tuesdays from Jan 5",
       "startsLine": "Starts January 5",
-      "weekday": "Tuesday"
+      "weekday": "Tuesday",
+      "icon": "d-flag"
     },
     "create": {
       "name": "CREATE",
@@ -50,7 +52,8 @@
       "hours": "4–6 PM",
       "comingSoon": true,
       "ask": "Get updates",
-      "weekday": "Wednesday"
+      "weekday": "Wednesday",
+      "icon": "d-hammer"
     },
     "podcast": {
       "name": "Podcasting",
@@ -60,7 +63,8 @@
       "hours": "4–5 PM",
       "comingSoon": true,
       "ask": "Get updates",
-      "weekday": "Thursday"
+      "weekday": "Thursday",
+      "icon": "i-talker"
     },
     "cuisine": {
       "name": "Culture & Cuisine",
@@ -69,7 +73,8 @@
       "hours": "4–6 PM",
       "comingSoon": true,
       "ask": "Get updates",
-      "weekday": "Friday"
+      "weekday": "Friday",
+      "icon": "d-whisk"
     }
   },
   "faq": [

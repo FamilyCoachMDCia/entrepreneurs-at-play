@@ -145,7 +145,7 @@ const SCHEMAS = {
     lede: 's',
     beliefs: [{ title: 's', text: 's' }, 1, 16],
     create: [{ name: 's', text: 's' }, 6, 6],
-    nineThings: [{ title: 's', text: 's', photo: 'p?', photoAlt: 's?', frontNote: 's?', story: 's?', storyNote: 's?' }, 9, 9],
+    nineThings: [{ title: 's', text: 's', photo: 'p?', photoAlt: 's?', icon: 's?', frontNote: 's?', story: 's?', storyNote: 's?' }, 9, 9],
     founder: { quote: 's', bio: 's', photo, photoAlt: 's' },
   },
   theme: { doors: { enrichment: 's', summer: 's', microschool: 's' }, background: 's' },
@@ -180,10 +180,15 @@ export function validateContent() {
   for (const [name, schema] of Object.entries(SCHEMAS)) check(schema, content[name], name, errors);
   // Required photos must name something.
   const need = [
-    ['enrichment.golf.photo', content.enrichment?.golf?.photo], ['microschool.hatch.photo', content.microschool?.hatch?.photo],
-    ['microschool.studio.photo', content.microschool?.studio?.photo], ['microschool.morning.photo', content.microschool?.morning?.photo],
+    ['enrichment.golf.photo', content.enrichment?.golf?.photo],
+    ['summer.coverPhoto', content.summer?.coverPhoto],
+    ['microschool.hatch.photo', content.microschool?.hatch?.photo],
+    ['microschool.studio.photo', content.microschool?.studio?.photo],
+    ['microschool.morning.photo', content.microschool?.morning?.photo],
     ['microschool.afternoon.photo', content.microschool?.afternoon?.photo],
+    ['about.founder.photo', content.about?.founder?.photo],
     ...(content.microschool?.sampleDay ?? []).map((s, i) => [`microschool.sampleDay.${i}.photo`, s.photo]),
+    ...(content.microschool?.experiences ?? []).map((e, i) => [`microschool.experiences.${i}.photo`, e.photo]),
   ];
   for (const [path, ref] of need) if (!photoName(ref)) errors.push(`${path} has no photo`);
   if (!errors.length) themeSettings();

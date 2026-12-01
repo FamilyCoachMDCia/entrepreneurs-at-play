@@ -608,3 +608,51 @@ html[data-bg="white"]:not([data-paper]) .grain { display: none; }
 }
 
 .field-age[hidden], .request-fallback[hidden] { display: none; }
+
+/* ---------- Haderach Solutions footer credit watermark ---------- */
+.foot-bottom { align-items: center; gap: 12px 20px; }
+.haderach-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 55%, transparent);
+  color: var(--ink-soft);
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .28s var(--ease-soft), background-color .28s var(--ease-soft), color .28s var(--ease-soft), box-shadow .28s var(--ease-soft), transform .28s var(--ease-soft);
+}
+.haderach-credit img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+  transition: transform .35s var(--ease-soft);
+}
+.haderach-credit strong {
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: .01em;
+  transition: color .28s var(--ease-soft);
+}
+.haderach-credit:hover,
+.haderach-credit:focus-visible {
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--ochre) 65%, transparent);
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(31, 42, 23, .06);
+}
+.haderach-credit:hover strong,
+.haderach-credit:focus-visible strong { color: var(--clay); }
+@media (hover: hover) {
+  .haderach-credit:hover { transform: translateY(-1px); }
+  .haderach-credit:hover img { transform: scale(1.06); }
+}
+.motion-paused .haderach-credit:hover,
+.motion-paused .haderach-credit:hover img { transform: none; }

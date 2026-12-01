@@ -1113,9 +1113,6 @@ const siteSingleton = singleton({
       footer: pageCopy('Footer details', {
         city: 'Location above the social links',
         programLine: 'Program line under the site name',
-        credit: 'Label before the developer credit',
-        creditName: 'Credit link text',
-        creditUrl: 'Credit web address',
       }),
       form: pageCopy('Contact form labels and instructions', {
         emailNote: 'Instruction above the email address',

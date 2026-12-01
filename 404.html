@@ -10,22 +10,39 @@
   :root { --paper: #FFFFFF; --ink: #23261F; --soft: #4A4D44; --forest: #3B5E1A; --ochre: #B8894C; }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    margin: 0; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 24px; padding: 24px;
     background-color: var(--paper); color: var(--ink);
     background-image: linear-gradient(rgba(107,112,85,.085) 1px, transparent 1px), linear-gradient(90deg, rgba(107,112,85,.085) 1px, transparent 1px);
     background-size: 24px 24px;
     font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6;
   }
   main { max-width: 520px; text-align: center; }
-  img { width: 136px; height: 136px; margin: 0 auto 24px; display: block; }
+  main > img { width: 136px; height: 136px; margin: 0 auto 24px; display: block; }
   h1 { font-family: Georgia, serif; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 12px; }
   h1 em { color: var(--forest); }
   p { color: var(--soft); margin: 0 0 28px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
   .primary { background: var(--forest); color: var(--paper); }
   .ghost { border: 1.5px solid rgba(35,38,31,.25); color: var(--ink); }
   a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+  .missing-foot { text-align: center; }
+  .haderach-credit {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 13px 6px 8px; border-radius: 999px;
+    border: 1px solid rgba(35,38,31,.12); background: rgba(237,230,216,.55);
+    color: var(--soft); font-size: .8rem; font-weight: 400; line-height: 1.25; text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .25s ease, background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .haderach-credit img { width: 20px; height: 20px; margin: 0; display: block; flex: none; object-fit: contain; }
+  .haderach-credit strong { font-weight: 600; color: var(--ink); transition: color .25s ease; }
+  .haderach-credit:hover, .haderach-credit:focus-visible {
+    border-color: rgba(184,137,76,.65); background: #EDE6D8; color: var(--ink);
+    box-shadow: 0 4px 14px rgba(31,42,23,.06);
+  }
+  @media (hover: hover) { .haderach-credit:hover { transform: translateY(-1px); } }
+  .haderach-credit:hover strong, .haderach-credit:focus-visible strong { color: #744A26; }
 </style>
 </head>
 <body>
@@ -38,5 +55,11 @@
     <a class="ghost" href="/enrichment/">{{site.copy.missing.enrichment}}</a>
   </div>
 </main>
+<footer class="missing-foot">
+  <a class="haderach-credit" href="https://www.haderach.com.br" target="_blank" rel="noopener noreferrer">
+    <img src="/logo/haderach-logo.png" alt="" width="20" height="20" loading="lazy" decoding="async">
+    <span>Website by <strong>Haderach Solutions</strong></span>
+  </a>
+</footer>
 </body>
 </html>

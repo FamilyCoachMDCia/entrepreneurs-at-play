@@ -1,4 +1,4 @@
-import { motionState } from './ui.js';
+import { motionState, onMotionChange } from './ui.js';
 import { initPathways } from './pathways.js';
 
 // Section-by-section interactions. Each init is independent; under reduced
@@ -607,31 +607,47 @@ function carousel({ gsap, reduce }) {
   }
 }
 
-/* ---------- 06 Â· A day at EP: the sun-dial ---------- */
-// Pinned only where the whole step fits on screen (wide and tall enough);
-// phones, short laptops and landscape phones get the plain chronological list.
-// gsap.matchMedia reverts the pin and the DOM changes when the size changes.
-const PIN_QUERY = '(min-width: 768px) and (min-height: 820px)';
+/* ---------- 06 · A day at EP: the sun-dial ---------- */
+// Pinned on desktop/laptop screens where the full stage fits comfortably
+// (540px+ viewport height); on phones or ultra-short landscape viewports,
+// the chronological list stays and the sun still glides across the arc on scroll.
+const PIN_QUERY = '(min-width: 768px) and (min-height: 540px)';
 
-function sundial({ gsap, reduce }) {
+function sundial({ gsap, reduce, lenis }) {
   const section = document.querySelector('.day');
   if (!section) return;
   const steps = gsap.utils.toArray('.day-steps li');
   if (reduce || steps.length < 2) return; // plain timeline stays
 
-  gsap.matchMedia().add(PIN_QUERY, () => {
+  const arcProgress = section.querySelector('.sun-arc-progress');
+  const sunGlow = section.querySelector('.sun-glow');
+  const nav = section.querySelector('.day-nav');
+  const mm = gsap.matchMedia();
+
+  // Subtle living halo around the sun whenever motion is active.
+  if (sunGlow) {
+    const glowTween = gsap.to(sunGlow, {
+      scale: 1.22, opacity: 0.42, duration: 2.4, repeat: -1, yoyo: true,
+      ease: 'sine.inOut', svgOrigin: '0 0',
+    });
+    if (motionState.paused) glowTween.pause();
+    onMotionChange((paused) => (paused ? glowTween.pause() : glowTween.resume()));
+  }
+
+  mm.add(PIN_QUERY, () => {
     section.classList.add('is-pinned');
     const timesBox = section.querySelector('.day-times');
     const photosBox = section.querySelector('.day-photos');
-    // The list keeps its <time>s (visually hidden in this mode) so assistive
-    // tech still reads every time once; the big clock is decoration only.
-    const times = steps.map((li) => {
+    const labels = steps.map((li) => li.querySelector('time').textContent);
+
+    // Big rolling clock (visual only; assistive tech reads the <time> in each step).
+    const times = labels.map((text) => {
       const span = document.createElement('span');
-      span.textContent = li.querySelector('time').textContent;
+      span.textContent = text;
       timesBox.append(span);
       return span;
     });
-    // Photos move (not clone) into the stage, so there is one copy of each.
+    // Move (not clone) each photo into the stage so there is only one image copy.
     const photos = steps.map((li) => {
       const img = li.querySelector('img, .day-lettering');
       if (img.tagName === 'IMG') img.loading = 'eager';
@@ -640,49 +656,125 @@ function sundial({ gsap, reduce }) {
     });
     photosBox.setAttribute('aria-hidden', 'true');
 
+    // Interactive time pills along the bottom: show progress and let visitors jump.
+    const navButtons = [];
+    if (nav) {
+      nav.replaceChildren();
+      labels.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-pill';
+        btn.textContent = label;
+        btn.setAttribute('aria-label', `Jump to ${label}: ${steps[idx].querySelector('h3')?.textContent || ''}`);
+        if (idx === 0) btn.setAttribute('aria-current', 'step');
+        nav.append(btn);
+        navButtons.push(btn);
+      });
+      nav.hidden = false;
+    }
+
+    let activeIdx = 0;
+    const setActive = (idx) => {
+      if (idx === activeIdx || idx < 0 || idx >= navButtons.length) return;
+      activeIdx = idx;
+      navButtons.forEach((b, i) => {
+        if (i === idx) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+    };
+
     const n = steps.length;
-    gsap.set([...steps.slice(1), ...photos.slice(1)], { opacity: 0 });
+    gsap.set(steps[0], { opacity: 1, y: 0 });
+    gsap.set(steps.slice(1), { opacity: 0, y: 26 });
+    gsap.set(photos[0], { opacity: 1, scale: 1, y: 0, rotation: 0 });
+    gsap.set(photos.slice(1), { opacity: 0, scale: 1.07, y: 22, rotation: 2.2 });
+    gsap.set(times[0], { yPercent: 0 });
     gsap.set(times.slice(1), { yPercent: 100 });
-    buildTimeline(n, steps, times, photos);
+    if (arcProgress) gsap.set(arcProgress, { drawSVG: '0%' });
+
+    const tl = buildTimeline(n, steps, times, photos, setActive);
+    const st = tl.scrollTrigger;
+
+    const cleanups = navButtons.map((btn, idx) => {
+      const onClick = () => {
+        if (!st) return;
+        const targetY = st.start + (idx / (n - 1)) * (st.end - st.start);
+        if (lenis) lenis.scrollTo(targetY, { duration: 0.9 });
+        else window.scrollTo({ top: targetY, behavior: 'smooth' });
+      };
+      btn.addEventListener('click', onClick);
+      return () => btn.removeEventListener('click', onClick);
+    });
 
     return () => {
-      // Back to the plain list: return photos to their steps, drop the clock.
+      cleanups.forEach((fn) => fn());
       photos.forEach((img, i) => steps[i].append(img));
       timesBox.replaceChildren();
       photosBox.removeAttribute('aria-hidden');
+      if (nav) { nav.replaceChildren(); nav.hidden = true; }
       gsap.set([...steps, ...photos], { clearProps: 'opacity,transform' });
+      if (arcProgress) gsap.set(arcProgress, { clearProps: 'strokeDashoffset,strokeDasharray' });
       section.classList.remove('is-pinned');
       gsap.set(section, { clearProps: 'backgroundColor' });
     };
   });
 
-  function buildTimeline(n, steps, times, photos) {
+  // Mobile / ultra-short screens: no pin, but the sun still journeys across the
+  // arc as you scroll through the day and each moment animates gently into view.
+  mm.add('(max-width: 767px), (max-height: 539px)', () => {
+    if (arcProgress) gsap.set(arcProgress, { drawSVG: '0%' });
+    const mobileTl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section, start: 'top 75%', end: 'bottom 35%', scrub: 0.6,
+      },
+    });
+    mobileTl.to('.sun', { motionPath: { path: '.sun-arc', align: '.sun-arc', alignOrigin: [0.5, 0.5] }, duration: 1 }, 0)
+      .to('.sun-rays', { rotation: 360, svgOrigin: '0 0', duration: 1 }, 0);
+    if (arcProgress) mobileTl.to(arcProgress, { drawSVG: '0% 100%', duration: 1 }, 0);
+
+    steps.forEach((li) => {
+      gsap.fromTo(li, { y: 28, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: CLEAR,
+        scrollTrigger: { trigger: li, start: 'top 88%', once: true },
+      });
+    });
+  });
+
+  function buildTimeline(n, steps, times, photos, setActive) {
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: section, pin: '.day-pin', start: 'top top',
-        end: () => `+=${window.innerHeight * 2.5}`,
-        scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-        snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.1, ease: 'power2.inOut' },
+        end: () => `+=${Math.max(window.innerHeight * 3.2, n * 320)}`,
+        scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => setActive(Math.round(self.progress * (n - 1))),
+        snap: { snapTo: 1 / (n - 1), duration: { min: 0.18, max: 0.45 }, delay: 0.08, ease: 'power2.inOut' },
       },
     });
 
     tl.to('.sun', { motionPath: { path: '.sun-arc', align: '.sun-arc', alignOrigin: [0.5, 0.5] }, duration: n - 1 }, 0)
-      .to('.sun-rays', { rotation: 180, svgOrigin: '0 0', duration: n - 1 }, 0)
+      .to('.sun-rays', { rotation: 360, svgOrigin: '0 0', duration: n - 1 }, 0)
+      .to('.sun', { keyframes: { scale: [0.92, 1.06, 1.12, 1.05, 0.94] }, svgOrigin: '0 0', duration: n - 1 }, 0)
       .to(section, {
-        keyframes: { backgroundColor: ['--paper', '--tint-dawn', '--tint-dawn', '--sky', '--tint-dusk'].map(token) },
+        keyframes: { backgroundColor: [token('--paper') || '#FFFFFF', '#FDF6E7', '#F4F8F4', '#FBF1DF', '#F3E5D5'] },
         duration: n - 1,
       }, 0);
 
+    if (arcProgress) {
+      tl.to(arcProgress, { drawSVG: '0% 100%', duration: n - 1 }, 0);
+    }
+
     for (let k = 1; k < n; k++) {
       const at = k - 0.5;
-      tl.to(steps[k - 1], { y: -24, opacity: 0, duration: 0.3 }, at)
-        .fromTo(steps[k], { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, at + 0.2)
-        .to(times[k - 1], { yPercent: -100, duration: 0.4 }, at)
-        .fromTo(times[k], { yPercent: 100 }, { yPercent: 0, duration: 0.4 }, at + 0.1)
-        .to(photos[k - 1], { opacity: 0, scale: 0.96, duration: 0.35 }, at)
-        .fromTo(photos[k], { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.35 }, at + 0.1);
+      tl.to(steps[k - 1], { y: -26, opacity: 0, duration: 0.32, ease: 'power2.in' }, at)
+        .fromTo(steps[k], { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power2.out' }, at + 0.18)
+        .to(times[k - 1], { yPercent: -105, duration: 0.38, ease: 'power2.inOut' }, at)
+        .fromTo(times[k], { yPercent: 105 }, { yPercent: 0, duration: 0.38, ease: 'power2.inOut' }, at + 0.12)
+        .to(photos[k - 1], { opacity: 0, scale: 0.93, y: -16, rotation: -2, duration: 0.36, ease: 'power2.in' }, at)
+        .fromTo(photos[k], { opacity: 0, scale: 1.07, y: 22, rotation: 2.2 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.42, ease: 'power2.out' }, at + 0.1);
     }
+    return tl;
   }
 }
 

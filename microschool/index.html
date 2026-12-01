@@ -137,7 +137,8 @@
       </div>
       <svg class="sundial" viewBox="0 0 1000 200" aria-hidden="true">
         <path class="sun-arc" d="M40 190 C 220 -30, 780 -30, 960 190" fill="none"/>
-        <g class="sun" transform="translate(40 190)"><circle r="26"/><g class="sun-rays"><path d="M0 -44v10M0 34v10M-44 0h10M34 0h10M-31 -31l7 7M24 24l7 7M-31 31l7 -7M24 -24l7 -7"/></g></g>
+        <path class="sun-arc-progress" d="M40 190 C 220 -30, 780 -30, 960 190" fill="none"/>
+        <g class="sun" transform="translate(40 190)"><circle class="sun-glow" r="42"/><circle class="sun-core" r="26"/><g class="sun-rays"><path d="M0 -44v10M0 34v10M-44 0h10M34 0h10M-31 -31l7 7M24 24l7 7M-31 31l7 -7M24 -24l7 -7"/></g></g>
       </svg>
       <div class="day-stage">
         <div class="day-times" aria-hidden="true"></div>
@@ -146,6 +147,7 @@
           <!--@sample-day-steps-->
         </ol>
       </div>
+      <nav class="day-nav" aria-label="Jump to a time in the day" hidden></nav>
     </div>
   </div>
 </section>

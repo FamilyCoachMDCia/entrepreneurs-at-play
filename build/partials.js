@@ -118,6 +118,7 @@ function head(key) {
   const p = PAGES[key];
   const url = SITE.url + p.path;
   const ogTitle = p.shareTitle || (key === 'home' ? `${BRAND_NAME} · ${site.tagline}` : p.title);
+  const sameAs = Object.values(SITE.socials).filter(Boolean);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.title)}</title>
@@ -147,6 +148,7 @@ ${key === 'home' ? `<script>(function () { var id = location.hash.slice(1); if (
   email: SITE.email,
   url: SITE.url + '/',
   areaServed: site.copy.footer.city,
+  ...(sameAs.length ? { sameAs } : {}),
   founder: { '@type': 'Person', name: about.founder.name || 'Dr. Larisa Che, MD', jobTitle: 'Board-certified child and adolescent psychiatrist' },
   parentOrganization: { '@type': 'Organization', name: 'FamilyCoachMD', url: 'https://www.familycoachmd.com/' },
 }).replace(/</g, '\\u003c')}</script>` : ''}`;
@@ -297,7 +299,10 @@ function siteFoot(key) {
   </div>
   <div class="wrap foot-bottom">
     <p>© {{year}} {{brand_name}} · FamilyCoachMD · “${esc(site.tagline)}”</p>
-    <p>{{site.copy.footer.credit}} <a href="{{site.copy.footer.creditUrl}}" rel="noopener">{{site.copy.footer.creditName}}</a></p>
+    <a class="haderach-credit" href="https://www.haderach.com.br" target="_blank" rel="noopener noreferrer">
+      <img src="/logo/haderach-logo.png" alt="" width="20" height="20" loading="lazy" decoding="async">
+      <span>Website by <strong>Haderach Solutions</strong></span>
+    </a>
   </div>
 </footer>`;
 }

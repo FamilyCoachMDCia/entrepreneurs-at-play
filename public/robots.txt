@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://entrepreneurs-at-play.vercel.app/sitemap.xml
+Sitemap: https://entrepreneursatplay.com/sitemap.xml

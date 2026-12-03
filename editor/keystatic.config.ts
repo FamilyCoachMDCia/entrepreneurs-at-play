@@ -1056,7 +1056,7 @@ const siteSingleton = singleton({
       familyMark: artwork('FamilyCoachMD logo', 'Logo beside the FamilyCoachMD section on Who we are. Use a wide transparent image.', '/logo/familycoachmd-logo.svg'),
       favicon: artwork('Browser tab icon', 'Shown in browser tabs and bookmarks. Use a square image.', '/favicon.svg'),
       touchIcon: artwork('Phone home screen icon', 'Shown when someone saves the website to a phone home screen. Use a square image.', '/apple-touch-icon.png'),
-      shareImage: artwork('Link preview image', 'Shown when someone shares the website link on WhatsApp, social media or email (1200 × 630 works best).', '/og-image.png'),
+      shareImage: artwork('Link preview image', 'Shown when someone shares the website link on WhatsApp, social media or email (1200 × 630 works best).', '/ep-social-preview-new.jpg'),
       shareAlt: text('Link preview image description', { max: 150 }),
       drawings: fields.object(Object.fromEntries(Object.entries(DRAWINGS).map(([id, label]) => [
         id, artwork(label, 'Replaces this built-in drawing everywhere it is used on the site.', '/illustrations/' + id + '.svg'),

@@ -12,7 +12,7 @@ import { artworkUrl } from './artwork.js';
 const { site, home, enrichment, summer, microschool, about } = content;
 const brand = site.brand || {};
 const brandMark = artworkUrl(brand.mark, '/logo/arch-sun-bricks.svg');
-const shareImage = artworkUrl(brand.shareImage, '/og-image.png');
+const shareImage = artworkUrl(brand.shareImage, '/ep-social-preview-new.jpg');
 export function icons() {
   const icon = artworkUrl(brand.favicon);
   const touchIcon = artworkUrl(brand.touchIcon, '/apple-touch-icon.png');
@@ -131,7 +131,7 @@ ${icons()}
 <meta property="og:site_name" content="{{brand_name}}">
 <meta property="og:title" content="${esc(ogTitle)}">
 <meta property="og:description" content="${esc(p.description)}">
-<meta property="og:image" content="${SITE.url + shareImage}">${brand.shareImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
+<meta property="og:image" content="${SITE.url + shareImage}">${brand.shareImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="670">'}
 <meta property="og:image:alt" content="${esc(brand.shareAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE.url + shareImage}">

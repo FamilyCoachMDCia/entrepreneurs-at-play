@@ -18,6 +18,7 @@ const firstOpen = open[0];
 const lastOpen = open.at(-1);
 const consecutive = WEEKDAYS.indexOf(lastOpen) - WEEKDAYS.indexOf(firstOpen) + 1 === open.length;
 const golfDay = dayOf('golf');
+const golfSignupUrl = safeUrl(content.enrichment.golf.signupLink);
 const TOKENS = {
   url: SITE.url,
   opening_long: SITE.openingLong,
@@ -29,6 +30,10 @@ const TOKENS = {
   // Weekdays come from SCHEDULE, so moving an activity updates every sentence.
   golf_day: dayOf('golf'),
   golf_days_upper: `${golfDay.toUpperCase()}S`,
+  // "sign-up form", linked to golf.signupLink when content/enrichment.json has one.
+  golf_signup_form: golfSignupUrl
+    ? `<a class="link" href="${esc(golfSignupUrl)}" target="_blank" rel="noopener">sign-up form</a>`
+    : 'sign-up form',
   cuisine_day: dayOf('cuisine'),
   sample_day: SCHEDULE.find((d) => d.sampleDay).weekday,
   open_days: consecutive && open.length >= 3

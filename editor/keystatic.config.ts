@@ -579,15 +579,16 @@ const enrichmentSingleton = singleton({
         }),
         sessions: fields.array(
           fields.object({
-            month: text('Heading', { max: 28, hint: 'For example “January · Golf”.' }),
+            month: text('Heading', { max: 34, hint: 'For example “Monthly series” or “Week 1 · Every Choice Counts”.' }),
             dates: text('Dates and times', { max: 48, optional: true, hint: 'Schedule shown below this session heading.' }),
             place: text('Place', { max: 40, optional: true, hint: 'Venue name shown in this session.' }),
             placeLink: link('Place link', 'Optional website or map for the venue. Starts with https://.'),
             comingSoon: yesNo('Coming soon', 'Tick to show “Coming soon” instead of dates and place.'),
           }),
-          { label: 'Sessions', itemLabel: itemLabel('month'), validation: { length: { min: 1, max: 6 } }, description: 'Month-by-month rows inside the golf card. Drag to reorder.' },
+          { label: 'Sessions', itemLabel: itemLabel('month'), validation: { length: { min: 1, max: 6 } }, description: 'Rows inside the golf card: where and when, then what each week covers. Drag to reorder.' },
         ),
         button: text('Button text', { max: 30, hint: 'Green registration button at the bottom of the golf card.' }),
+        signupLink: link('Sign-up form link', 'Every golf button opens this form (for example Jotform). Starts with https://. Leave empty to use the request form on the page.'),
       },
       { label: 'Golf & Finance card (photo + details)', description: 'The big featured card at the top of the Enrichment page.' },
     ),

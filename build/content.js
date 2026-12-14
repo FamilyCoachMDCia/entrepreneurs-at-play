@@ -120,7 +120,7 @@ const SCHEMAS = {
   enrichment: {
     intro: 's',
     golf: {
-      title: 's', chips: ['s', 1, 6], button: 's', photo, photoAlt: 's',
+      title: 's', chips: ['s', 1, 6], button: 's', signupLink: 's?', photo, photoAlt: 's',
       sessions: [{ month: 's', dates: 's?', place: 's?', placeLink: 's?', comingSoon: 'b' }, 1, 8],
     },
     afternoons: {

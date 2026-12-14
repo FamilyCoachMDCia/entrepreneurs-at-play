@@ -1,13 +1,13 @@
 {
   "tagline": "The world is our canvas, Play is our guide.",
   "ticker": {
-    "golf": "Golf starts January 5 · Request a spot",
+    "golf": "Golf & Finance starts January 5 · Sign up",
     "afterSchool": "After-school enrichment in Omaha",
     "microschool": "Microschool waitlist · Fall 2027"
   },
   "headerCta": {
-    "home": "Request a golf spot",
-    "enrichment": "Request a golf spot",
+    "home": "Sign up for golf",
+    "enrichment": "Sign up for golf",
     "summer": "Get summer updates",
     "microschool": "Request a waitlist place",
     "about": "Contact us"

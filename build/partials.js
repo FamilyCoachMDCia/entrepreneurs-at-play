@@ -180,6 +180,17 @@ ${curtainHTML(key)}
 
 /* ---------- Header, menu, footer ---------- */
 
+// Where a program button goes. Golf opens its own sign-up form in a new tab while
+// content/enrichment.json has one (golf.signupLink); the rest use the page's form.
+function ctaLink(program) {
+  const url = program === 'golf' ? safeUrl(enrichment.golf.signupLink) : '';
+  return url
+    ? `href="${esc(url)}" target="_blank" rel="noopener"`
+    : `href="#visit" data-program-cta="${esc(program)}"`;
+}
+
+const golfSignup = () => `<a class="btn btn-primary" ${ctaLink('golf')}><span>{{enrichment.golf.button}}</span><i class="btn-dot"></i></a>`;
+
 const NAV_PAGES = ['enrichment', 'summer', 'microschool', 'about'];
 
 function siteHead(key) {
@@ -202,7 +213,7 @@ function siteHead(key) {
     <ul class="nav-links">
       ${NAV_PAGES.map((k) => `<li><a href="${PAGES[k].path}"${cur(k === key)}>${esc(PAGES[k].name)}</a></li>`).join('\n      ')}
     </ul>
-    <a href="#visit" class="btn btn-primary nav-cta" data-program-cta="${p.cta.program}"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
+    <a ${ctaLink(p.cta.program)} class="btn btn-primary nav-cta"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{site.copy.menu.toggle}}"><span></span><span></span></button>
   </nav>
 </header>`;
@@ -259,7 +270,7 @@ function menu(key) {
     </ul>
   </div>
   <div class="menu-foot">
-    <a href="#visit" class="btn btn-primary" data-program-cta="${p.cta.program}"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
+    <a ${ctaLink(p.cta.program)} class="btn btn-primary"><span>${esc(p.cta.label)}</span><i class="btn-dot"></i></a>
     <a class="menu-email" href="mailto:{{email}}">{{email}}</a>
   </div>
 </nav>`;
@@ -311,7 +322,7 @@ function siteFoot(key) {
 function stickyCta(key) {
   const { cta } = PAGES[key];
   return `<div class="sticky-cta" aria-hidden="true">
-  <a class="btn btn-primary" href="#visit" data-program-cta="${cta.program}" tabindex="-1"><span>${esc(cta.label)}</span><i class="btn-dot"></i></a>
+  <a class="btn btn-primary" ${ctaLink(cta.program)} tabindex="-1"><span>${esc(cta.label)}</span><i class="btn-dot"></i></a>
 </div>`;
 }
 
@@ -392,7 +403,7 @@ const short = (weekday) => weekday.slice(0, 3);
 function dayStrip() {
   return `<ol class="day-strip" aria-label="Enrichment by day">
         ${openDays().map((d) => `<li><a href="#${d.anchor}" data-day-pill><b>${short(d.weekday)}</b><span>${esc(d.strip || d.name)}${d.soon ? '<small>Coming soon</small>' : ''}</span></a></li>`).join('\n        ')}
-        <li class="strip-signup"><a href="#visit" data-program-cta="golf"><b aria-hidden="true">${use('d-chev').replace('<svg', '<svg class="strip-go"')}</b><span>{{enrichment.copy.golf.stripButton}}</span></a></li>
+        <li class="strip-signup"><a ${ctaLink('golf')}><b aria-hidden="true">${use('d-chev').replace('<svg', '<svg class="strip-go"')}</b><span>{{enrichment.copy.golf.stripButton}}</span></a></li>
       </ol>`;
 }
 
@@ -814,7 +825,7 @@ const PARTIALS = {
   doors, 'next-step': nextStep, 'name-strip': nameStrip, contact, founder, manifesto, 'home-week': homeWeek, dates,
   'day-strip': dayStrip, 'day-cards': dayCards, 'week-rhythm': weekRhythm,
   'summer-favorites': summerFavorites, 'faq-enrichment': faqEnrichment,
-  'golf-chips': golfChips, 'golf-sessions': golfSessions,
+  'golf-chips': golfChips, 'golf-sessions': golfSessions, 'golf-signup': golfSignup,
   'path-words': pathWords, 'hatch-stamp': hatchStamp, 'hatch-soon-note': hatchSoonNote,
   'day-summary': () => microschool.sampleDay.map(s => `<li><strong>${esc(s.time)}</strong> ${esc(s.title)}</li>`).join(''),
   'sample-day-steps': sampleDaySteps, experiences, subjects,

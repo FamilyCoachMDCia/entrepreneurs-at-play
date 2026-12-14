@@ -21,22 +21,22 @@
     "result": "Children who see possibilities ,take initiative, solve problems and create value in the world"
   },
   "week": {
-    "subtitle": "After school, children pick the afternoon activity they love. Golf opens in January; more afternoons are coming soon."
+    "subtitle": "After school, children pick the afternoon activity they love. Golf & Finance opens in January; more afternoons are coming soon."
   },
   "dates": [
     {
       "date": "Jan 5",
       "year": "2027",
-      "title": "Golf and Finance Series begins",
-      "text": "Golf lessons Begin. ",
-      "link": "/microschool/"
+      "title": "Golf & Finance series begins",
+      "text": "Tuesdays, 4–5:30 p.m., at The Back Nine. Ages 8–12.",
+      "link": "/enrichment/#golf"
     },
     {
       "date": "Feb 2",
       "year": "2027",
-      "title": "Golf and finance",
-      "text": "Financial fun after Golf lessons",
-      "link": "/microschool/"
+      "title": "Golf & Finance, next series",
+      "text": "Four more weeks of golf lessons and finance fun.",
+      "link": "/enrichment/#golf"
     }
   ],
   "copy": {
@@ -71,7 +71,7 @@
   },
   "contact": {
     "title": "Find your *next step.*",
-    "intro": "Request a golf spot, ask about another afternoon, get summer updates or join the Fall 2027 microschool waitlist. We’ll reply by email with availability and next steps."
+    "intro": "To join Golf & Finance, use the {{golf_signup_form}}. Here you can ask about another afternoon, get summer updates or join the Fall 2027 microschool waitlist. We’ll reply by email with availability and next steps."
   },
   "heroToys": {
     "golf": {

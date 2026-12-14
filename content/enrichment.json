@@ -1,27 +1,45 @@
 {
-  "intro": "After-school sessions open to all kids. We start in January with golf on {{golf_day}}s. More afternoons are coming soon.",
+  "intro": "After-school sessions open to all kids. We start in January with Golf & Finance on {{golf_day}}s. More afternoons are coming soon.",
   "golf": {
     "title": "Golf & Finance",
     "chips": [
       "Ages 8–12",
-      "{{golf_day}}s",
-      "From Jan 5, 2027",
-      "Clubs provided"
+      "{{golf_day}}s from Jan 5",
+      "4–5:30 p.m.",
+      "$250 every 4 weeks",
+      "Clubs included"
     ],
     "sessions": [
       {
-        "month": "January · Golf",
-        "dates": "Jan 5, 12, 19 & 26 · 4–5 p.m.",
-        "place": "The Back Nine",
+        "month": "Monthly series",
+        "dates": "First four weeks: Jan 5, 12, 19 & 26",
+        "place": "The Back Nine · 107th & Pacific, Omaha",
         "placeLink": "https://thebackninegolf.com/local/omahane/",
         "comingSoon": false
       },
       {
-        "month": "February · Finance",
-        "comingSoon": true
+        "month": "Week 1 · Every Choice Counts",
+        "dates": "Club and target; spending and saving",
+        "comingSoon": false
+      },
+      {
+        "month": "Week 2 · Risk & Reward",
+        "dates": "Safe or bold shot; investing basics",
+        "comingSoon": false
+      },
+      {
+        "month": "Week 3 · Mastering Yourself",
+        "dates": "Bouncing back from a miss; staying calm",
+        "comingSoon": false
+      },
+      {
+        "month": "Week 4 · Playing the Long Game",
+        "dates": "Steady practice; how saving grows over time",
+        "comingSoon": false
       }
     ],
-    "button": "Request a golf spot",
+    "button": "Sign up for Golf & Finance",
+    "signupLink": "https://form.jotform.com/263366881483065",
     "photo": {
       "discriminant": "library",
       "value": "golf"
@@ -36,9 +54,9 @@
       "icon": "i-artist"
     },
     "golf": {
-      "name": "Golf · Tuesdays from Jan 5",
-      "title": "Golf",
-      "weekLabel": "Golf",
+      "name": "Golf & Finance · Tuesdays from Jan 5",
+      "title": "Golf & Finance",
+      "weekLabel": "Golf & Finance",
       "chipNote": "Tuesdays from Jan 5",
       "startsLine": "Starts January 5",
       "weekday": "Tuesday",
@@ -84,7 +102,7 @@
     },
     {
       "q": "Who can join after-school enrichment?",
-      "a": "Children from local schools and homeschool families can join. Golf is for ages 8–12. Ask about ages and schedules for the other afternoons."
+      "a": "Children from local schools and homeschool families can join. Golf & Finance is for ages 8–12. Ask about ages and schedules for the other afternoons."
     },
     {
       "q": "Where?",
@@ -92,7 +110,7 @@
     },
     {
       "q": "How much does it cost?",
-      "a": "Fees vary by program. [Email us](mailto:{{email}}) for current fees."
+      "a": "Golf & Finance is $250 every 4 weeks, clubs included. Other fees vary by program. [Email us](mailto:{{email}}) for current fees."
     }
   ],
   "copy": {
@@ -102,7 +120,7 @@
     "golf": {
       "badgeLong": "GOLF · {{golf_days_upper}} · STARTS JAN 5 ·",
       "badgeShort": "GOLF · {{golf_days_upper}} · JAN 5 ·",
-      "stripButton": "Request a golf spot"
+      "stripButton": "Sign up for golf"
     },
     "faq": {
       "eyebrow": "Quick answers",
@@ -121,10 +139,10 @@
   },
   "seo": {
     "title": "After-school enrichment in Omaha · Entrepreneurs at Play",
-    "description": "After-school enrichment in Omaha. Golf starts January 5. More afternoons coming soon. Open to all kids."
+    "description": "After-school enrichment in Omaha. Golf & Finance starts January 5: Tuesdays, 4–5:30 p.m., ages 8–12. More afternoons coming soon. Open to all kids."
   },
   "contact": {
     "title": "Request a spot *after school.*",
-    "intro": "Request a golf spot or ask about another afternoon. We’ll reply by email with availability and next steps."
+    "intro": "To join Golf & Finance, use the {{golf_signup_form}}. For another afternoon or a question, write to us here. We’ll reply by email with availability and next steps."
   }
 }

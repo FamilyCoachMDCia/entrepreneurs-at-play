@@ -55,7 +55,7 @@ Tokens in the page HTML, filled at build (text is HTML-escaped):
 - `{{site.tagline}}`: any path into `content/`. `{{photo:microschool.hatch.photo}}` gives a
   photo name (for `data-photo`), `{{nbsp:summer.hoursFrom}}` keeps spaces together,
   `{{rich:...}}` allows the tiny subset below.
-- `{{email}}`, `{{golf_day}}`, `{{cuisine_day}}`, `{{sample_day}}`, `{{open_days}}`,
+- `{{email}}`, `{{golf_day}}`, `{{golf_signup_form}}` (linked words), `{{cuisine_day}}`, `{{sample_day}}`, `{{open_days}}`,
   `{{opening_long}}`, `{{year}}`, `{{url}}`, `{{hatch_soon}}`: facts from `src/site-facts.js` and the schedule.
   A copy field may itself contain one of them (the intro says `golf on {{golf_day}}s`).
 - Inline formatting exists in one place: the Enrichment FAQ answers (`enrichment.faq[].a`)
@@ -119,6 +119,9 @@ from it plus the words in `content/enrichment.json`. Moving an activity to anoth
 changing its `weekday` in `STRUCTURE`: the enrichment day strip and cards, the microschool
 week, the sample day ("Follow the sun through a ..."), the form and every sentence
 that names the day follow. Vite fills the `{{tokens}}` in the HTML from it.
+
+Every golf button opens `golf.signupLink` (Jotform) from `content/enrichment.json` in a new
+tab; empty, it falls back to the page's request form (`ctaLink` in `build/partials.js`).
 
 The golf program uses the key `golf` (SCHEDULE key, form value, `data-program-cta`,
 `#golf` anchor, `.golf-*` classes, `{{golf_day}}` token). An activity with

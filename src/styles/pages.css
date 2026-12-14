@@ -564,6 +564,8 @@ html[data-bg="white"]:not([data-paper]) .grain { display: none; }
   .hw-time.hw-soon { justify-self: end; font-size: .66rem; }
 }
 
+/* Links inside the green contact panel read as paper, like the email address. */
+.request-intro .link { color: var(--paper); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; background-image: none; }
 .golf-sessions { display: grid; gap: .8rem; margin: 1rem 0 1.4rem; }
 .golf-sessions > div { border-inline-start: 3px solid var(--forest); padding-inline-start: .9rem; }
 .golf-sessions dt { font-family: var(--f-display); font-weight: 700; }
